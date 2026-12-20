@@ -1,0 +1,12 @@
+# big files: never commit these
+data/
+indexes/
+*.npy
+*.faiss
+# python
+__pycache__/
+.venv/
+*.pyc
+# regenerable run files and patch files
+results/run_*.txt
+*.patch

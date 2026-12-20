@@ -1,0 +1,6 @@
+pyserini
+faiss-cpu
+torch
+transformers
+numpy
+huggingface_hub
