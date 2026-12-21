@@ -43,9 +43,30 @@ already had, so the log shows no size. Run `du -sh .venv ~/.cache` to see real d
 |---|---|---|---|---|
 | Pyserini prebuilt index `miracl-v1.0-bn` | Downloaded by `scripts/01_bm25.py` on the first run | Ready BM25 index of the Bengali Wikipedia passages | BM25 pipeline | Not shown in the log. Check `du -sh ~/.cache/pyserini` |
 | MIRACL Bengali dev queries and judgments | Pyserini (`miracl-v1.0-bn-dev`) | 411 queries and their correct passages | The test set for all three pipelines | Small |
+| MIRACL Bengali passage corpus (`miracl-corpus-v1.0-bn/docs-0.jsonl.gz`) | Hugging Face `miracl/miracl-corpus`, downloaded by `scripts/03_encode_kaggle.py` and the Kaggle notebook | 297,265 Bengali Wikipedia passages (docid, title, text) | Text that mDPR encodes into vectors | 59.7 MB (one file) |
 | mDPR checkpoint `castorini/mdpr-tied-pft-msmarco-ft-miracl-bn` | Hugging Face (confirmed to exist) | Turns Bengali text into 768-number vectors | Dense and Hybrid pipelines | Not downloaded yet |
 
 ## Notes
 - Do not commit `.venv/`, indexes or vectors to GitHub. `.gitignore` hides them.
 - Torch brought about 2 GB of GPU libraries. They do no harm, but a CPU-only torch would
   save the space. This is optional and not needed for the project.
+
+## 5. Data sources and links
+| What | Link | What it is |
+|---|---|---|
+| MIRACL project repo | https://github.com/project-miracl/miracl | Official info page (Apache-2.0). Points to the data and baselines. It holds no data files. |
+| MIRACL corpus | https://huggingface.co/datasets/miracl/miracl-corpus | Wikipedia passages. Bengali is in the `miracl-corpus-v1.0-bn` folder. |
+| MIRACL queries and judgments | https://huggingface.co/datasets/miracl/miracl | Training and dev topics and relevance judgments. Pyserini has its own copy (`miracl-v1.0-bn-dev`). |
+| mDPR checkpoint | https://huggingface.co/castorini/mdpr-tied-pft-msmarco-ft-miracl-bn | The Bengali fine-tuned model (about 711 MB). |
+| Pyserini | https://github.com/castorini/pyserini | BM25 search, ready-made indexes, evaluation. |
+
+Quick check that the links answer (run on the laptop, each line should start with `HTTP/2 200`):
+```
+for u in https://github.com/project-miracl/miracl \
+         https://huggingface.co/datasets/miracl/miracl-corpus \
+         https://huggingface.co/datasets/miracl/miracl \
+         https://huggingface.co/castorini/mdpr-tied-pft-msmarco-ft-miracl-bn \
+         https://github.com/castorini/pyserini; do
+  echo "$u"; curl -sIL "$u" | grep -m1 HTTP
+done
+```
