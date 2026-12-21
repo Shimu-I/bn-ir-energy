@@ -27,7 +27,7 @@ GitHub counts a commit as yours only if its email is on your GitHub account.
 |---|---|---|
 | 1 | Setup and BM25 baseline | Done |
 | 2 | Encoder check | Done |
-| 3 | Kaggle encoding and FAISS index | In progress: notebook and scripts are on GitHub; the Kaggle run and the FAISS index are still to do |
+| 3 | Kaggle encoding and FAISS index | In progress: Kaggle encoding done (all checks passed); FAISS index on the laptop still to do |
 | 4 | mDPR search | Not started |
 | 5 | Hybrid RRF | Not started |
 | 6 | Energy pilot | Not started |
@@ -59,6 +59,7 @@ The Kaggle run has not happened yet, so those files do not exist. History is not
 | BM25 Recall@100 | 0.9088 | MIRACL paper 0.909 |
 | Encoder choice | cls pooling, pair format | 20-query test: MRR@10 0.975 |
 | mDPR checkpoint | exists, BertModel, 768 dimensions, 711 MB | |
+| Kaggle encoding (Step 3) | 297,265 vectors in 816 s (13.6 min) on a Tesla T4, about 364 passages per second; all checks passed; zip 0.85 GB | `results/step3_encode_log.json` |
 
 ## Notes by step
 (Claude adds a short note here after each step: times, sizes, problems.)

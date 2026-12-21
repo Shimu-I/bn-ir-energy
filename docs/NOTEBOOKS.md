@@ -12,3 +12,4 @@ Rules
 | Notebook | Step | Where | Purpose | Run | Date | Time | Result | Files |
 |---|---|---|---|---|---|---|---|---|
 | `step3_kaggle_encode.ipynb` | 3 | Kaggle GPU | Encode all 297,265 Bengali passages with mDPR (cls, pair) | not run yet | | | | |
+| `step3_kaggle_encode_run1.ipynb` (executed copy of the row above) | 3 | Kaggle, Tesla T4 | Same as above | Run 1, all checks passed | Started 2026-12-21 20:42 (Kaggle clock) | 816 s (13.6 min) | 297,265 vectors, 768 numbers each, all ids unique, no bad values; zip 0.85 GB | `notebooks/step3_kaggle_encode_run1.ipynb`, `results/step3_encode_log.json` |

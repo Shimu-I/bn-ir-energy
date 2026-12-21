@@ -10,3 +10,4 @@ __pycache__/
 # regenerable run files and patch files
 results/run_*.txt
 *.patch
+*.zip

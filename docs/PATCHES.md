@@ -16,3 +16,4 @@ Delete each patch file right after applying it. Never commit a patch file.
 | 09 | `09-literature-docs.patch` | Literature review as .md, `references.bib`, `SOURCES.md` | f7f520e |
 | 10 | `10-step3-local-script.patch` | `scripts/step3_local.sh`, `scripts/progress.sh`, this patch log | f7f520e |
 | 11 | `11-push-log-fix.patch` | Push log by commit, plan counts pushes by commit | next push |
+| 12 | `12-kaggle-run1.patch` | Executed Kaggle notebook, encode log, notebook log, review of the run, progress script fix | next push |

@@ -36,11 +36,14 @@ energy, 10 repetitions (at least 5), pilot first, preliminary 47.35 J idle and 2
 ## Step 3: Kaggle encoding and FAISS index
 **Process note (22 Dec):** two commits were pushed with messages that mention an executed run and an encode log, before the Kaggle run happened. Nothing is wrong with the files, but the messages say more than was true. From now on, commit messages are written after the result exists.
 
-**To check when you send the output:**
-- Passage count is exactly 297,265 and docids match the corpus.
-- A 2,000-passage test run came first.
-- Flat index size is about 0.91 GB.
-- Risk: the corpus download inside the script was not tested by me. The first error will show it.
+**Review of the Kaggle run (run 1): good.**
+- All checks passed on the first full run: 297,265 vectors, 297,265 unique passage ids, no bad values, 15 shards.
+- The corpus download worked first time (one file, as expected) and the passage count matches MIRACL exactly.
+- 816 s (13.6 min) on a Tesla T4, about 364 passages per second. Kaggle gave two T4s; the script used one.
+- Zip size 0.85 GB. This is expected: 297,265 x 768 x 4 bytes is about 0.91 GB, and the zip is slightly smaller.
+- The model downloaded twice in two file formats (`pytorch_model.bin` and `model.safetensors`). It is harmless. The Hugging Face warning about unauthenticated requests is also harmless.
+- The Kaggle time is for time only. It is not energy and is never used as energy in the paper.
+- **Still open:** the FAISS index on the laptop (expect `vectors: (297265, 768)` and an index of about 0.91 GB). Whether `cls` pooling is right is only proven in Step 4, on all 411 dev queries.
 
 ## Step 4: mDPR search
 **To check:** 411 queries and 1,000 results each, scores near or above 0.443, query encoding uses the same model, and the search is exact.

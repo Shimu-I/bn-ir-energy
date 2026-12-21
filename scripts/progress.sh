@@ -5,5 +5,5 @@ cd "$(dirname "$0")/.."
 git fetch -q origin
 echo "Commits on GitHub: $(git rev-list --count origin/main)"
 git shortlog -sn origin/main
-echo "Planned pushes: 12 (see docs/PLAN.md and docs/PROGRESS.md)"
+echo "Steps and push log: see docs/PLAN.md and docs/PROGRESS.md"
 git status -sb | head -1

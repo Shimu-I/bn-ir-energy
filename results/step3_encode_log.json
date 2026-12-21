@@ -1,0 +1,15 @@
+{
+  "step": 3,
+  "model": "castorini/mdpr-tied-pft-msmarco-ft-miracl-bn",
+  "pooling": "cls",
+  "format": "pair",
+  "max_length": 256,
+  "shards": 15,
+  "rows": 297265,
+  "expected_rows": 297265,
+  "unique_docids": 297265,
+  "bad_values": 0,
+  "gpu": "Tesla T4",
+  "seconds_since_clock_started": 816.2,
+  "note": "Kaggle time only; no energy measured here"
+}
