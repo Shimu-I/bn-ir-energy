@@ -1,0 +1,57 @@
+# Review log
+
+Claude's honest review of each step. Done steps are reviewed on the real output. Later steps
+list what will be checked when you send the results. Newest review at the bottom of its step.
+
+## Step 1: Setup and BM25 baseline
+**Verdict: good.**
+- BM25 matches the published Bengali numbers (0.5079 vs 0.508, 0.9088 vs 0.909). The pipeline and the evaluation are correct.
+- 411 queries took 17.7 s. Fast, so many repetitions are cheap.
+- **Gap:** we used Pyserini's ready-made index. The proposal says indexing energy is measured. A ready-made index has no indexing energy to measure, so Step 8 builds our own BM25 index. Check that its scores still match.
+- Run files are about 20 MB and are kept out of GitHub on purpose.
+
+## Step 2: Encoder check
+**Verdict: good, but a small test.**
+- `cls` with `pair` is the safest choice (MRR@10 0.975). `mean` pooling was not better on MRR.
+- Only 20 queries and about 2,000 passages. The real test is Step 4. Far below 0.443 there means we re-check pooling.
+- `cls` and `pair` equal `cls` and `text_only` exactly. That is possible with a small test, but it is a small reason to keep an eye on the title handling.
+- My first script version had a bug (relevance labels were text). It is fixed.
+
+## Step 3: Kaggle encoding and FAISS index
+**To check when you send the output:**
+- Passage count is exactly 297,265 and docids match the corpus.
+- A 2,000-passage test run came first.
+- Flat index size is about 0.91 GB.
+- Risk: the corpus download inside the script was not tested by me. The first error will show it.
+
+## Step 4: mDPR search
+**To check:** 411 queries and 1,000 results each, scores near or above 0.443, query encoding uses the same model, and the search is exact.
+
+## Step 5: Hybrid RRF
+**To check:** k = 60, rank starts at 1, passages found by only one method still count, ties handled the same way each time.
+
+## Step 6: Energy pilot
+**To check:**
+- Idle power measured on the same day and settings as the runs.
+- Whether the on/off counter worked (the `--control` option has not been tested by me).
+- Runs are at least 30 s, and the spread is small enough (the earlier test had 2.4% for load and 7.7% for idle).
+- Known limit: package energy is not checked against a physical meter. It stays in the paper as a limit.
+
+## Step 7: Full energy runs
+**To check:** random order, cool-down between runs, no other program running, charger and power mode fixed, no run silently deleted, and Java start-up and model loading excluded from query energy.
+
+## Step 8: Build-stage energy
+**To check:** the local sample is a real random sample, the scaling to 297,265 passages is shown, "estimated" is written wherever it applies, and Kaggle energy is never mixed with laptop energy.
+
+## Step 9: Analysis
+**To check:** every number comes from the raw files, the tests match the proposal (Mann-Whitney, paired Wilcoxon, Holm), and "dominated" is claimed only when the data show it.
+
+## Step 10: Paper and repo
+**To check:** each paper number traces to `results/`, abstract still 250-300 words, section page limits hold, and the paper claims nothing the data do not show. If the data differ from what the proposal expects, the paper says so.
+
+## Whole-project risks (kept up to date)
+1. **Faculty rule:** "improve an existing method". This is a comparison study. Confirm with your faculty that it is accepted.
+2. **Counter control** (`perf --control`) is untested. Step 6 decides it.
+3. **No physical power meter.** State this as a limit.
+4. **Encoding energy** is estimated from a local sample, not measured on Kaggle.
+5. **No references** yet for `perf`, BM25, RRF, Pyserini or FAISS in the paper. Send the BibTeX if you want them added.

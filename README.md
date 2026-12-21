@@ -7,7 +7,7 @@ BM25 vs mDPR vs Hybrid (RRF) on Bengali MIRACL. Energy is measured with Linux `p
 - `scripts/`  code, numbered in the order you run it
 - `results/`  small result files and raw `perf` outputs (keep them all)
 - `paper/`    the Overleaf proposal
-- `docs/`     notes, e.g. `tools.md` (every tool we installed)
+- `docs/`     `PLAN.md` (steps), `PROGRESS.md` (push log), `REVIEW.md` (reviews), `tools.md` (installed tools)
 - `data/`, `indexes/`  big files, created locally, NOT on GitHub
 
 ## Setup (once)
