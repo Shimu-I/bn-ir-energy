@@ -3,10 +3,9 @@
 Last updated: 22 December 2026. Specification: `paper/proposal_submitted.pdf`.
 
 ## Score board
-- Planned pushes: **12**
-- Confirmed on GitHub: **4** (P1, P2, P3, P4)
-- Next: **P5** (Step 3, waits for the Kaggle results)
-- Left including P5: **8** (P5 to P12)
+- Updates pushed so far: **8** commits on GitHub, all under `shimu-i`
+- Steps finished: **2 of 10** (Steps 1 and 2)
+- Steps left: **8** (Steps 3 to 10). Each one adds at least one push when it is finished, so **at least 8 more pushes**
 - Patch serials: see `PATCHES.md`
 
 Count your own pushes at any time:
@@ -28,7 +27,7 @@ GitHub counts a commit as yours only if its email is on your GitHub account.
 |---|---|---|
 | 1 | Setup and BM25 baseline | Done |
 | 2 | Encoder check | Done |
-| 3 | Kaggle encoding and FAISS index | In progress: notebook ready, Kaggle run not done yet |
+| 3 | Kaggle encoding and FAISS index | In progress: notebook and scripts are on GitHub; the Kaggle run and the FAISS index are still to do |
 | 4 | mDPR search | Not started |
 | 5 | Hybrid RRF | Not started |
 | 6 | Energy pilot | Not started |
@@ -38,12 +37,20 @@ GitHub counts a commit as yours only if its email is on your GitHub account.
 | 10 | Paper and repo | Not started |
 
 ## Push log
-| Push | Date | Step | What went in | Status |
+| Push | Date | Commit | Step | What went in |
 |---|---|---|---|---|
-| P1 | 21 Dec | 1 | Setup, model check, BM25 baseline, tools list | On GitHub |
-| P2 | 21 Dec | 2 | Encoder check, Kaggle encoding script, FAISS builder, fix | On GitHub |
-| P3 | 21 Dec | - | Plan, progress log, review documents | On GitHub (commit 1c1d39d, after a forced update that replaced an old twin of the first commit) |
-| P4 | 21 Dec | - | Submitted proposal PDF in `paper/`, checklist in the plan, compliance review | On GitHub (commit 8ed7b8a) |
+| 1 | 21 Dec | 8b992fb | 1 | Setup, model check, BM25 baseline, tools list |
+| 2 | 21 Dec | ba3b549 | 2 | Encoder check, Kaggle encoding script, FAISS builder |
+| 3 | 21 Dec | a920040 | 2 | Fix for the relevance-label error |
+| 4 | 21 Dec | 1c1d39d | - | Plan, progress log and review documents (a forced update replaced an old twin of the first commit) |
+| 5 | 21 Dec | 8ed7b8a | - | Submitted proposal in `paper/`, checklist in the plan, compliance review |
+| 6 | 21-22 Dec | 5947f4b | 3 | Kaggle notebook (clean copy) and notebook log |
+| 7 | 21-22 Dec | 6a838d5 | 3 | Data source links in `tools.md` |
+| 8 | 22 Dec | f7f520e | - | Literature review as text, source map, patch log, helper scripts |
+
+Note on pushes 6 and 7: their commit messages mention an executed run and an encode log.
+The Kaggle run has not happened yet, so those files do not exist. History is not rewritten
+(that caused trouble before). The real run and its results will come in their own commit.
 
 ## Results so far
 | Item | Result | Reference |

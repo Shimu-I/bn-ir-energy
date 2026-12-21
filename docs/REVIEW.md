@@ -34,6 +34,8 @@ energy, 10 repetitions (at least 5), pilot first, preliminary 47.35 J idle and 2
 - My first script version had a bug (relevance labels were text). It is fixed.
 
 ## Step 3: Kaggle encoding and FAISS index
+**Process note (22 Dec):** two commits were pushed with messages that mention an executed run and an encode log, before the Kaggle run happened. Nothing is wrong with the files, but the messages say more than was true. From now on, commit messages are written after the result exists.
+
 **To check when you send the output:**
 - Passage count is exactly 297,265 and docids match the corpus.
 - A 2,000-passage test run came first.

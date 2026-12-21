@@ -14,18 +14,18 @@ Deadline: Monday 28 December 2026 (one week from the start on 21 December).
 
 | Step | What | Proposal block | Target day | Push |
 |---|---|---|---|---|
-| 1 | Setup and BM25 baseline | 1, 2 | Mon 21 Dec | P1 |
-| 2 | Check how to turn mDPR output into vectors | 2 | Mon 21 Dec | P2 |
-| 3 | Encode passages on Kaggle, build FAISS index | 2 | Tue 22 Dec | P5 |
-| 4 | mDPR search and quality score | 2, 5 | Wed 23 Dec | P6 |
-| 5 | Hybrid (RRF) search and quality score | 2, 5 | Wed 23 Dec | P7 |
-| 6 | Energy pilot with `perf` | 3, 4 | Thu 24 Dec | P8 |
-| 7 | Full energy runs | 3, 4 | Fri 25 - Sat 26 Dec | P9 |
-| 8 | Build-stage energy (index, encoding sample, FAISS) | 3, 4 | Sat 26 Dec | P10 |
-| 9 | Analysis, tables, graphs | 6, 7 | Sun 27 Dec | P11 |
-| 10 | Update the paper and finish the repo | all | Mon 28 Dec | P12 |
+| 1 | Setup and BM25 baseline | 1, 2 | Mon 21 Dec | done |
+| 2 | Check how to turn mDPR output into vectors | 2 | Mon 21 Dec | done |
+| 3 | Encode passages on Kaggle, build FAISS index | 2 | Tue 22 Dec | next |
+| 4 | mDPR search and quality score | 2, 5 | Wed 23 Dec | 1 or more |
+| 5 | Hybrid (RRF) search and quality score | 2, 5 | Wed 23 Dec | 1 or more |
+| 6 | Energy pilot with `perf` | 3, 4 | Thu 24 Dec | 1 or more |
+| 7 | Full energy runs | 3, 4 | Fri 25 - Sat 26 Dec | 1 or more |
+| 8 | Build-stage energy (index, encoding sample, FAISS) | 3, 4 | Sat 26 Dec | 1 or more |
+| 9 | Analysis, tables, graphs | 6, 7 | Sun 27 Dec | 1 or more |
+| 10 | Update the paper and finish the repo | all | Mon 28 Dec | 1 or more |
 
-P3 added the three plan documents. P4 adds the submitted proposal and the checklist. Total planned pushes: **12**.
+Updates pushed are counted as commits on GitHub (see `PROGRESS.md`). Each of Steps 3 to 10 adds at least one push when it is finished. Extra pushes for docs and scripts are fine.
 
 If time runs short, cut in this order: (1) repetitions from 10 to 5 (the proposal says at least five), (2) Step 8 encoding
 sample from 5,000 to 2,000 passages. Every metric and test named in the proposal stays. Never cut the raw `perf` files.
