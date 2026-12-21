@@ -1,0 +1,254 @@
+@inproceedings{10.1145/3477495.3531766,
+author = {Scells, Harrisen and Zhuang, Shengyao and Zuccon, Guido},
+title = {Reduce, Reuse, Recycle: Green Information Retrieval Research},
+year = {2022},
+isbn = {9781450387323},
+publisher = {Association for Computing Machinery},
+address = {New York, NY, USA},
+url = {https://doi.org/10.1145/3477495.3531766},
+doi = {10.1145/3477495.3531766},
+abstract = {Recent advances in Information Retrieval utilise energy-intensive hardware to produce state-of-the-art results. In areas of research highly related to Information Retrieval, such as Natural Language Processing and Machine Learning, there have been efforts to quantify and reduce the power and emissions produced by methods that depend on such hardware. Research that is conscious of the environmental impacts of its experimentation and takes steps to mitigate some of these impacts is considered 'Green'. Given the continuous demand for more data and power-hungry techniques, Green research is likely to become more important within the broader research community. Therefore, within the Information Retrieval community, the consequences of non-Green (in other words, Red) research should at least be considered and acknowledged. As such, the aims of this perspective paper are fourfold: (1) to review the Green literature not only for Information Retrieval but also for related domains in order to identify transferable Green techniques; (2) to provide measures for quantifying the power usage and emissions of Information Retrieval research; (3) to report the power usage and emission impacts for various current IR methods; and (4) to provide a framework to guide Green Information Retrieval research, taking inspiration from 'reduce, reuse, recycle' waste management campaigns, including salient examples from the literature that implement these concepts.},
+booktitle = {Proceedings of the 45th International ACM SIGIR Conference on Research and Development in Information Retrieval},
+pages = {2825–2837},
+numpages = {13},
+keywords = {deep learning, efficiency, emissions, green ir},
+location = {Madrid, Spain},
+series = {SIGIR '22}
+}
+
+@inproceedings{cao-etal-2020-towards,
+    title = "Towards Accurate and Reliable Energy Measurement of {NLP} Models",
+    author = "Cao, Qingqing  and
+      Balasubramanian, Aruna  and
+      Balasubramanian, Niranjan",
+    editor = "Moosavi, Nafise Sadat  and
+      Fan, Angela  and
+      Shwartz, Vered  and
+      Glava{\v{s}}, Goran  and
+      Joty, Shafiq  and
+      Wang, Alex  and
+      Wolf, Thomas",
+    booktitle = "Proceedings of {S}ustai{NLP}: Workshop on Simple and Efficient Natural Language Processing",
+    month = nov,
+    year = "2020",
+    address = "Online",
+    publisher = "Association for Computational Linguistics",
+    url = "https://aclanthology.org/2020.sustainlp-1.19/",
+    doi = "10.18653/v1/2020.sustainlp-1.19",
+    pages = "141--148",
+    abstract = "Accurate and reliable measurement of energy consumption is critical for making well-informed design choices when choosing and training large scale NLP models. In this work, we show that existing software-based energy estimations are not accurate because they do not take into account hardware differences and how resource utilization affects energy consumption. We conduct energy measurement experiments with four different models for a question answering task. We quantify the error of existing software-based energy estimations by using a hardware power meter that provides highly accurate energy measurements. Our key takeaway is the need for a more accurate energy estimation model that takes into account hardware variabilities and the non-linear relationship between resource utilization and energy consumption. We release the code and data at \url{https://github.com/csarron/sustainlp2020-energy}."
+}
+
+@inproceedings{liu-etal-2022-dimension,
+    title = "Dimension Reduction for Efficient Dense Retrieval via Conditional Autoencoder",
+    author = "Liu, Zhenghao  and
+      Zhang, Han  and
+      Xiong, Chenyan  and
+      Liu, Zhiyuan  and
+      Gu, Yu  and
+      Li, Xiaohua",
+    editor = "Goldberg, Yoav  and
+      Kozareva, Zornitsa  and
+      Zhang, Yue",
+    booktitle = "Proceedings of the 2022 Conference on Empirical Methods in Natural Language Processing",
+    month = dec,
+    year = "2022",
+    address = "Abu Dhabi, United Arab Emirates",
+    publisher = "Association for Computational Linguistics",
+    url = "https://aclanthology.org/2022.emnlp-main.384/",
+    doi = "10.18653/v1/2022.emnlp-main.384",
+    pages = "5692--5698",
+    abstract = "Dense retrievers encode queries and documents and map them in an embedding space using pre-trained language models. These embeddings need to be high-dimensional to fit training signals and guarantee the retrieval effectiveness of dense retrievers. However, these high-dimensional embeddings lead to larger index storage and higher retrieval latency. To reduce the embedding dimensions of dense retrieval, this paper proposes a Conditional Autoencoder (ConAE) to compress the high-dimensional embeddings to maintain the same embedding distribution and better recover the ranking features. Our experiments show that ConAE is effective in compressing embeddings by achieving comparable ranking performance with its teacher model and making the retrieval system more efficient. Our further analyses show that ConAE can alleviate the redundancy of the embeddings of dense retrieval with only one linear layer. All codes of this work are available at \url{https://github.com/NEUIR/ConAE}."
+}
+
+@article{10.1007/s10791-022-09406-x,
+author = {Litschko, Robert and Vuli{\'c}, Ivan and Ponzetto, Simone Paolo and Glava{\v s}, Goran},
+title = {On cross-lingual retrieval with multilingual text encoders},
+year = {2022},
+issue_date = {Jun 2022},
+publisher = {Kluwer Academic Publishers},
+address = {USA},
+volume = {25},
+number = {2},
+issn = {1386-4564},
+url = {https://doi.org/10.1007/s10791-022-09406-x},
+doi = {10.1007/s10791-022-09406-x},
+abstract = {Pretrained multilingual text encoders based on neural transformer architectures, such as multilingual BERT (mBERT) and XLM, have recently become a default paradigm for cross-lingual transfer of natural language processing models, rendering cross-lingual word embedding spaces (CLWEs) effectively obsolete. In this work we present a systematic empirical study focused on the suitability of the state-of-the-art multilingual encoders for cross-lingual document and sentence retrieval tasks across a number of diverse language pairs. We first treat these models as multilingual text encoders and benchmark their performance in unsupervised ad-hoc sentence- and document-level CLIR. In contrast to supervised language understanding, our results indicate that for unsupervised document-level CLIR—a setup with no relevance judgments for IR-specific fine-tuning—pretrained multilingual encoders on average fail to significantly outperform earlier models based on CLWEs. For sentence-level retrieval, we do obtain state-of-the-art performance: the peak scores, however, are met by multilingual encoders that have been further specialized, in a supervised fashion, for sentence understanding tasks, rather than using their vanilla ‘off-the-shelf’ variants. Following these results, we introduce localized relevance matching for document-level CLIR, where we independently score a query against document sections. In the second part, we evaluate multilingual encoders fine-tuned in a supervised fashion (i.e., we learn to rank) on English relevance data in a series of zero-shot language and domain transfer CLIR experiments. Our results show that, despite the supervision, and due to the domain and language shift, supervised re-ranking rarely improves the performance of multilingual transformers as unsupervised base rankers. Finally, only with in-domain contrastive fine-tuning (i.e., same domain, only language transfer), we manage to improve the ranking quality. We uncover substantial empirical differences between cross-lingual retrieval results and results of (zero-shot) cross-lingual transfer for monolingual retrieval in target languages, which point to “monolingual overfitting” of retrieval models trained on monolingual (English) data, even if they are based on multilingual transformers.},
+journal = {Inf. Retr.},
+month = jun,
+pages = {149–183},
+numpages = {35},
+keywords = {Cross-lingual IR, Multilingual text encoders, Learning to Rank}
+}
+
+@article{zhang-etal-2023-miracl,
+    title = "{MIRACL}: A Multilingual Retrieval Dataset Covering 18 Diverse Languages",
+    author = "Zhang, Xinyu  and
+      Thakur, Nandan  and
+      Ogundepo, Odunayo  and
+      Kamalloo, Ehsan  and
+      Alfonso-Hermelo, David  and
+      Li, Xiaoguang  and
+      Liu, Qun  and
+      Rezagholizadeh, Mehdi  and
+      Lin, Jimmy",
+    journal = "Transactions of the Association for Computational Linguistics",
+    volume = "11",
+    year = "2023",
+    address = "Cambridge, MA",
+    publisher = "MIT Press",
+    url = "https://aclanthology.org/2023.tacl-1.63/",
+    doi = "10.1162/tacl_a_00595",
+    pages = "1114--1131",
+    abstract = "MIRACL is a multilingual dataset for ad hoc retrieval across 18 languages that collectively encompass over three billion native speakers around the world. This resource is designed to support monolingual retrieval tasks, where the queries and the corpora are in the same language. In total, we have gathered over 726k high-quality relevance judgments for 78k queries over Wikipedia in these languages, where all annotations have been performed by native speakers hired by our team. MIRACL covers languages that are both typologically close as well as distant from 10 language families and 13 sub-families, associated with varying amounts of publicly available resources. Extensive automatic heuristic verification and manual assessments were performed during the annotation process to control data quality. In total, MIRACL represents an investment of around five person-years of human annotator effort. Our goal is to spur research on improving retrieval across a continuum of languages, thus enhancing information access capabilities for diverse populations around the world, particularly those that have traditionally been underserved. MIRACL is available at \url{http://miracl.ai/}."
+}
+
+@inproceedings{10.1145/3786581.3786932,
+author = {Guo, Zhinuan (Otto) and Gao, Chushu and Bogner, Justus},
+title = {On the Effectiveness of Proposed Techniques to Reduce Energy Consumption in RAG Systems: A Controlled Experiment},
+year = {2026},
+isbn = {9798400724244},
+publisher = {Association for Computing Machinery},
+address = {New York, NY, USA},
+url = {https://doi.org/10.1145/3786581.3786932},
+doi = {10.1145/3786581.3786932},
+abstract = {The rising energy demands of machine learning (ML), e.g., implemented in popular variants like retrieval-augmented generation (RAG) systems, have raised significant concerns about their environmental sustainability. While previous research has proposed green tactics for ML-enabled systems, their empirical evaluation within RAG systems remains largely unexplored. This study presents a controlled experiment investigating five practical techniques aimed at reducing energy consumption in RAG systems. Using a production-like RAG system developed at our collaboration partner, the Software Improvement Group, we evaluated the impact of these techniques on energy consumption, latency, and accuracy. Through a total of 9 configurations spanning over 200 hours of trials using the CRAG dataset, we reveal that techniques such as increasing similarity retrieval thresholds, reducing embedding sizes, applying vector indexing, and using a BM25S reranker can significantly reduce energy usage, up to 60\% in some cases. However, several techniques also led to unacceptable accuracy decreases, e.g., by up to 30\% for the indexing strategies. Notably, finding an optimal retrieval threshold and reducing embedding size substantially reduced energy consumption and latency with no loss in accuracy, making these two techniques truly energy-efficient. We present the first comprehensive, empirical study on energy-efficient design techniques for RAG systems, providing guidance for developers and researchers aiming to build sustainable RAG applications.},
+booktitle = {Proceedings of the IEEE/ACM 48th International Conference on Software Engineering},
+pages = {101–112},
+numpages = {12},
+keywords = {green ML engineering, retrieval-augmented generation, energy consumption, latency, accuracy, controlled experiment},
+location = {Rio de Janeiro, Brazil},
+series = {ICSE-SEIS '26}
+}
+
+@inproceedings{kim-etal-2026-qudar,
+    title = "{Q}u{DAR}: Query-Wise Dual-Perspective Adaptive Retrieval",
+    author = "Kim, Joeun  and
+      Yoon, Seunghyouk  and
+      Le, Xuan-Bach  and
+      Nam, Youngeun  and
+      Kim, Doyoung  and
+      Song, Hwanjun  and
+      Lee, Jae-Gil",
+    editor = "Liakata, Maria  and
+      Moreira, Viviane P.  and
+      Zhang, Jiajun  and
+      Jurgens, David",
+    booktitle = "Proceedings of the 64th Annual Meeting of the {A}ssociation for {C}omputational {L}inguistics (Volume 1: Long Papers)",
+    month = jul,
+    year = "2026",
+    address = "San Diego, California, United States",
+    publisher = "Association for Computational Linguistics",
+    url = "https://aclanthology.org/2026.acl-long.1791/",
+    doi = "10.18653/v1/2026.acl-long.1791",
+    pages = "38662--38679",
+    ISBN = "979-8-89176-390-6",
+    abstract = "Retrieval-augmented generation(RAG) systems depend on retrieval modules to supply grounding evidence for large language models. While hybrid approaches combining sparse and dense retrievers improve performance, most rely on fixed weights that ignore query-specific and corpus-specific variation. Similarly, query expansion has long been used to enrich recall, but its integration with original queries is usually static and can introduce noise. We present QuDAR, a dual-perspective adaptive retrieval framework that adapts along two perspectives: retriever type (sparse vs. dense) and query format (original vs.expanded). Leveraging margin-derived confidence (e.g., top-1{--}top-2 score gaps) and blind LLM-based relevance scoring, QuDAR dynamically assigns query-specific weights, fusing lexical specificity with semantic breadth while mitigating noise. QuDAR is lightweight, retriever-agnostic, and broadly applicable. Experiments show consistent gains over static baselines, improving overall retrieval quality and yielding more stable performance across queries."
+}
+
+@inproceedings{das-etal-2022-revisiting,
+    title = "Revisiting Anwesha:Enhancing Personalised and Natural Search in {B}angla",
+    author = "Das, Arup  and
+      Acharya, Joyojyoti  and
+      Kundu, Bibekananda  and
+      Chakraborti, Sutanu",
+    editor = "Akhtar, Md. Shad  and
+      Chakraborty, Tanmoy",
+    booktitle = "Proceedings of the 19th International Conference on Natural Language Processing ({ICON})",
+    month = dec,
+    year = "2022",
+    address = "New Delhi, India",
+    publisher = "Association for Computational Linguistics",
+    url = "https://aclanthology.org/2022.icon-main.24/",
+    pages = "183--193",
+    abstract = "Bangla is a low-resource, highly agglutinative language. Thus it is challenging to facilitate an effective search of Bangla documents. We have created a gold standard dataset containing query document relevance pairs for evaluation purposes. We utilise Named Entities to improve the retrieval effectiveness of traditional Bangla search algorithms. We suggest a reasonable starting model for leveraging implicit preference feedback based on the user search behaviour to enhance the results retrieved by the Explicit Semantic Analysis (ESA) approach. We use contextual sentence embeddings obtained via Language-agnostic BERT Sentence Embedding (LaBSE) to rerank the candidate documents retrieved by the traditional search algorithms (tf-idf) based on the top sentences that are most relevant to the query. This paper presents our empirical findings across these directions and critically analyses the results."
+}
+
+@inproceedings{liu-etal-2025-xrag,
+    title = "{XRAG}: Cross-lingual Retrieval-Augmented Generation",
+    author = "Liu, Wei  and
+      Trenous, Sony  and
+      Ribeiro, Leonardo F. R.  and
+      Byrne, Bill  and
+      Hieber, Felix",
+    editor = "Christodoulopoulos, Christos  and
+      Chakraborty, Tanmoy  and
+      Rose, Carolyn  and
+      Peng, Violet",
+    booktitle = "Findings of the {A}ssociation for {C}omputational {L}inguistics: {EMNLP} 2025",
+    month = nov,
+    year = "2025",
+    address = "Suzhou, China",
+    publisher = "Association for Computational Linguistics",
+    url = "https://aclanthology.org/2025.findings-emnlp.849/",
+    doi = "10.18653/v1/2025.findings-emnlp.849",
+    pages = "15669--15690",
+    ISBN = "979-8-89176-335-7",
+    abstract = "We propose XRAG, a novel benchmark designed to evaluate the generation abilities of LLMs in cross-lingual Retrieval-Augmented Generation (RAG) settings where the user language does not match the retrieval results. XRAG is constructed from recent news articles to ensure that its questions require external know-ledge to be answered. It covers the real-world scenarios of monolingual and multilingual retrieval, and provides relevancy annotations for each retrieved document. Our novel dataset construction pipeline results in questions that require complex reasoning, as evidenced by the significant gap between human and LLM performance. Consequently, XRAG serves as a valuable benchmark for studying LLM reasoning abilities, even before considering the additional cross-lingual complexity. Experimental results on five LLMs uncover two previously unreported challenges in cross-lingual RAG: 1) in the monolingual retrieval setting, all evaluated models struggle with response language correctness; 2) in the multilingual retrieval setting, the main challenge lies in reasoning over retrieved information across languages rather than generation of non-English text."
+}
+
+@inproceedings{park-lee-2025-investigating,
+    title = "Investigating Language Preference of Multilingual {RAG} Systems",
+    author = "Park, Jeonghyun  and
+      Lee, Hwanhee",
+    editor = "Che, Wanxiang  and
+      Nabende, Joyce  and
+      Shutova, Ekaterina  and
+      Pilehvar, Mohammad Taher",
+    booktitle = "Findings of the {A}ssociation for {C}omputational {L}inguistics: {ACL} 2025",
+    month = jul,
+    year = "2025",
+    address = "Vienna, Austria",
+    publisher = "Association for Computational Linguistics",
+    url = "https://aclanthology.org/2025.findings-acl.295/",
+    doi = "10.18653/v1/2025.findings-acl.295",
+    pages = "5647--5675",
+    ISBN = "979-8-89176-256-5",
+    abstract = "Multilingual Retrieval-Augmented Generation (mRAG) systems enhance language models by integrating external multilingual information to produce context-aware responses. However, mRAG systems struggle with retrieving relevant information due to linguistic variations between queries and documents, generating inconsistent responses when multilingual sources conflict. In this work, we systematically investigate language preferences in both retrieval and generation of mRAG through a series of experiments. Our analysis indicates that retrievers tend to prefer high-resource and query languages, yet this preference does not consistently improve generation performance. Moreover, we observe that generators prefer the query language or Latin scripts, leading to inconsistent outputs. To overcome these issues, we propose Dual Knowledge Multilingual RAG (DKM-RAG), a simple yet effective framework that fuses translated multilingual passages with complementary model knowledge. Empirical results demonstrate that DKM-RAG mitigates language preference in generation and enhances performance across diverse linguistic settings. Code is available at \url{https://github.com/jeonghyunpark2002/LanguagePreference.git}"
+}
+
+@inproceedings{ranaldi-etal-2026-multilingual,
+    title = "Multilingual Retrieval-Augmented Generation for Knowledge-Intensive Question Answering Task",
+    author = "Ranaldi, Leonardo  and
+      Haddow, Barry  and
+      Birch, Alexandra",
+    editor = "Demberg, Vera  and
+      Inui, Kentaro  and
+      Marquez, Llu{\'i}s",
+    booktitle = "Findings of the {A}ssociation for {C}omputational {L}inguistics: {EACL} 2026",
+    month = mar,
+    year = "2026",
+    address = "Rabat, Morocco",
+    publisher = "Association for Computational Linguistics",
+    url = "https://aclanthology.org/2026.findings-eacl.35/",
+    doi = "10.18653/v1/2026.findings-eacl.35",
+    pages = "697--716",
+    ISBN = "979-8-89176-386-9",
+    abstract = "Retrieval-augmented generation (RAG) has become a cornerstone of contemporary NLP, enhancing large language models (LLMs) by allowing them to access richer factual contexts through in-context retrieval. While effective in monolingual settings, especially in English, its use in multilingual tasks remains unexplored. This paper investigates the effectiveness of RAG across multiple languages by proposing novel approaches for multilingual open-domain question-answering. We evaluate the performance of various multilingual RAG strategies, including question-translation (tRAG), which translates questions into English before retrieval, and Multilingual RAG (MultiRAG), where retrieval occurs directly across multiple languages. Our findings reveal that tRAG, while useful, suffers from limited coverage. In contrast, MultiRAG improves efficiency by enabling multilingual retrieval but introduces inconsistencies due to cross-lingual variations in the retrieved content. To address these issues, we propose Crosslingual RAG (CrossRAG), a method that translates retrieved documents into a common language (e.g., English) before generating the response. Our experiments show that CrossRAG significantly enhances performance on knowledge-intensive tasks, benefiting both high-resource and low-resource languages"
+}
+
+@inproceedings{deng-etal-2026-language,
+    title = "The Language{--}Energy Divide: Measuring Energy Costs of Multilingual {LLM} Inference",
+    author = "Deng, Naihao  and
+      Shen, Alissa  and
+      Feng, Yiming  and
+      Nwatu, Joan  and
+      Chung, Jae-Won  and
+      Chowdhury, Mosharaf  and
+      Chen, Yulong  and
+      Mihalcea, Rada",
+    editor = "Lee, Hung-Yi  and
+      Dev, Sunipa  and
+      Li, Junyi Jessy  and
+      Elliott, Desmond",
+    booktitle = "Proceedings of the 2026 Conference on Empirical Methods in Natural Language Processing",
+    month = oct,
+    year = "2026",
+    address = "Budapest, Hungary",
+    publisher = "Association for Computational Linguistics",
+    url = "https://aclanthology.org/2026.emnlp-main.2113/",
+    doi = "10.18653/2026.emnlp-main.2113",
+    pages = "48057--48075",
+    ISBN = "979-8-89176-459-0",
+    abstract = "Large language models (LLMs) are increasingly deployed in multilingual settings, yet the energy costs of serving these models across different languages remain poorly understood. We present a systematic study of inference energy consumption across languages with ML.Energy framework (CITATION). We find striking disparities: \textit{energy consumption per output token varies by up to 8.3$\times$ across languages, while total energy for a fixed set of requests varies by up to 179$\times$ between the cheapest (English, 17.6 kJ) and the most expensive (Pashto, 3{,}147 kJ) languages}. Our analysis shows that this disparity is driven by two compounding factors: (1) higher \textit{per-token energy costs} for languages using complex or rare scripts, and (2) more tokens generated for low-resource languages. Moreover, we find a double penalty: languages with the highest energy footprints also tend to achieve the lowest task accuracy. We reveal that the energy divide persists across models, hardware, and tasks, suggesting a systemic energy inequity in multilingual LLM deployment. Finally, we recommend that the community treat energy as a first-class evaluation axis, extend reporting checklists and model cards to include it, and adopt deployment-side mitigations for better energy efficiency."
+}

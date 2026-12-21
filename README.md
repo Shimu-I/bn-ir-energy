@@ -8,7 +8,7 @@ BM25 vs mDPR vs Hybrid (RRF) on Bengali MIRACL. Energy is measured with Linux `p
 - `results/`  small result files and raw `perf` outputs (keep them all)
 - `paper/`    the Overleaf proposal
 - `notebooks/`  Kaggle notebooks, clean and with outputs (log in `docs/NOTEBOOKS.md`)
-- `docs/`     `PLAN.md` (steps), `PROGRESS.md` (push log), `REVIEW.md` (reviews), `tools.md` (installed tools)
+- `docs/`     `PLAN.md` (steps), `PROGRESS.md` (push log), `REVIEW.md` (reviews), `tools.md` (installed tools), `SOURCES.md` (where each data set, tool and idea comes from), `LITERATURE.md`, `LITERATURE_GAPS.md`, `LITERATURE_FLOWS.md`, `references.bib` (the literature review as text), `PATCHES.md` (patch serial log)
 - `data/`, `indexes/`  big files, created locally, NOT on GitHub
 
 ## Setup (once)

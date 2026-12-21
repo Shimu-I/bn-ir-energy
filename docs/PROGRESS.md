@@ -1,12 +1,13 @@
 # Progress log
 
-Last updated: 21 December 2026. Specification: `paper/proposal_submitted.pdf`.
+Last updated: 22 December 2026. Specification: `paper/proposal_submitted.pdf`.
 
 ## Score board
 - Planned pushes: **12**
-- Confirmed on GitHub: **3** (P1, P2, P3)
-- Waiting for your push: **1** (P4, the submitted proposal and checklist)
-- Left after that: **8** (P5 to P12)
+- Confirmed on GitHub: **4** (P1, P2, P3, P4)
+- Next: **P5** (Step 3, waits for the Kaggle results)
+- Left including P5: **8** (P5 to P12)
+- Patch serials: see `PATCHES.md`
 
 Count your own pushes at any time:
 ```
@@ -27,7 +28,7 @@ GitHub counts a commit as yours only if its email is on your GitHub account.
 |---|---|---|
 | 1 | Setup and BM25 baseline | Done |
 | 2 | Encoder check | Done |
-| 3 | Kaggle encoding and FAISS index | Next |
+| 3 | Kaggle encoding and FAISS index | In progress: notebook ready, Kaggle run not done yet |
 | 4 | mDPR search | Not started |
 | 5 | Hybrid RRF | Not started |
 | 6 | Energy pilot | Not started |
@@ -42,7 +43,7 @@ GitHub counts a commit as yours only if its email is on your GitHub account.
 | P1 | 21 Dec | 1 | Setup, model check, BM25 baseline, tools list | On GitHub |
 | P2 | 21 Dec | 2 | Encoder check, Kaggle encoding script, FAISS builder, fix | On GitHub |
 | P3 | 21 Dec | - | Plan, progress log, review documents | On GitHub (commit 1c1d39d, after a forced update that replaced an old twin of the first commit) |
-| P4 | 21 Dec | - | Submitted proposal PDF in `paper/`, checklist in the plan, compliance review | Waiting for your push |
+| P4 | 21 Dec | - | Submitted proposal PDF in `paper/`, checklist in the plan, compliance review | On GitHub (commit 8ed7b8a) |
 
 ## Results so far
 | Item | Result | Reference |
