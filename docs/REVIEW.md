@@ -3,6 +3,22 @@
 Claude's honest review of each step. Done steps are reviewed on the real output. Later steps
 list what will be checked when you send the results. Newest review at the bottom of its step.
 
+## Compliance review against the submitted proposal (21 Dec)
+The submitted proposal (`paper/proposal_submitted.pdf`) is the specification. Checked against
+the plan and the work so far:
+
+**Fine:** dataset counts, the three pipelines, RRF k = 60, 1,000 passages, `perf` package
+energy, 10 repetitions (at least 5), pilot first, preliminary 47.35 J idle and 210.22 J load.
+
+**Gaps found and fixed in the plan:**
+1. **MRR@10 and latency** are promised in the proposal. The plan had MRR@10 as a cut and no latency. Both are now required (Steps 4, 5, 7).
+2. **Pilot data:** the proposal says training queries serve only for script and timing tests. The pilot (Step 6) now uses the 1,631 training queries, not the dev queries.
+3. **Indexing energy:** Step 1 used a ready-made BM25 index. Step 8 builds our own with the Bengali analyzer, as the proposal says.
+
+**Wording to fix in the final paper (Step 10):**
+- "BM25 and mDPR are first checked against the published Bengali scores." The published mDPR number we cite (0.443) is for the zero-shot model. Ours is fine-tuned on Bengali, so only BM25 can be checked exactly. The paper should say this.
+- The proposal says "network off" during measurement. Kaggle and downloads happen outside the measured runs.
+
 ## Step 1: Setup and BM25 baseline
 **Verdict: good.**
 - BM25 matches the published Bengali numbers (0.5079 vs 0.508, 0.9088 vs 0.909). The pipeline and the evaluation are correct.

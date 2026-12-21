@@ -1,5 +1,10 @@
 # Plan: step by step
 
+**Source of truth:** the submitted proposal, saved as `paper/proposal_submitted.pdf` (8 pages).
+We do what it says. If practice forces a change, we write the change in `docs/REVIEW.md` first
+and say so in the final paper. The checklist at the end of this file maps every promise in the
+proposal to a step.
+
 Project: Energy-effectiveness trade-offs in Bengali retrieval (BM25, mDPR, Hybrid-RRF on
 Bengali MIRACL, energy with `perf`). This plan follows the 7 blocks of the proposal's
 methodology diagram. We do **one step at a time**. A step is finished only when its
@@ -11,19 +16,19 @@ Deadline: Monday 28 December 2026 (one week from the start on 21 December).
 |---|---|---|---|---|
 | 1 | Setup and BM25 baseline | 1, 2 | Mon 21 Dec | P1 |
 | 2 | Check how to turn mDPR output into vectors | 2 | Mon 21 Dec | P2 |
-| 3 | Encode passages on Kaggle, build FAISS index | 2 | Tue 22 Dec | P4 |
-| 4 | mDPR search and quality score | 2, 5 | Wed 23 Dec | P5 |
-| 5 | Hybrid (RRF) search and quality score | 2, 5 | Wed 23 Dec | P6 |
-| 6 | Energy pilot with `perf` | 3, 4 | Thu 24 Dec | P7 |
-| 7 | Full energy runs | 3, 4 | Fri 25 - Sat 26 Dec | P8 |
-| 8 | Build-stage energy (index, encoding sample, FAISS) | 3, 4 | Sat 26 Dec | P9 |
-| 9 | Analysis, tables, graphs | 6, 7 | Sun 27 Dec | P10 |
-| 10 | Update the paper and finish the repo | all | Mon 28 Dec | P11 |
+| 3 | Encode passages on Kaggle, build FAISS index | 2 | Tue 22 Dec | P5 |
+| 4 | mDPR search and quality score | 2, 5 | Wed 23 Dec | P6 |
+| 5 | Hybrid (RRF) search and quality score | 2, 5 | Wed 23 Dec | P7 |
+| 6 | Energy pilot with `perf` | 3, 4 | Thu 24 Dec | P8 |
+| 7 | Full energy runs | 3, 4 | Fri 25 - Sat 26 Dec | P9 |
+| 8 | Build-stage energy (index, encoding sample, FAISS) | 3, 4 | Sat 26 Dec | P10 |
+| 9 | Analysis, tables, graphs | 6, 7 | Sun 27 Dec | P11 |
+| 10 | Update the paper and finish the repo | all | Mon 28 Dec | P12 |
 
-P3 is the push that adds these three plan documents. Total planned pushes: **11**.
+P3 added the three plan documents. P4 adds the submitted proposal and the checklist. Total planned pushes: **12**.
 
-If time runs short, cut in this order: (1) repetitions from 10 to 5, (2) Step 8 encoding
-sample from 5,000 to 2,000 passages, (3) the MRR@10 extra metric. Never cut the raw `perf` files.
+If time runs short, cut in this order: (1) repetitions from 10 to 5 (the proposal says at least five), (2) Step 8 encoding
+sample from 5,000 to 2,000 passages. Every metric and test named in the proposal stays. Never cut the raw `perf` files.
 
 ---
 
@@ -43,23 +48,24 @@ sample from 5,000 to 2,000 passages, (3) the MRR@10 extra metric. Never cut the 
 - **How:** Kaggle test with `--limit 2000`, then the full run, download, build the index.
 
 ## Step 4: mDPR search and quality score
-- **Deliverable:** `scripts/05_mdpr_search.py`, `results/run_mdpr.txt` (local), nDCG@10 and Recall@100 written in `docs/PROGRESS.md`.
+- **Deliverable:** `scripts/05_mdpr_search.py`, `results/run_mdpr.txt` (local), nDCG@10, Recall@100 and MRR@10 written in `docs/PROGRESS.md` (BM25 gets its MRR@10 here too: `trec_eval -M 10 -m recip_rank`).
 - **Done when:** the run covers all 411 queries with 1,000 passages each, and the scores are sensible. The proposal quotes 0.443 for zero-shot mDPR. Ours is fine-tuned on Bengali, so it should be near that or higher. If it is far below, we check the pooling before going on.
 
 ## Step 5: Hybrid (RRF) search and quality score
-- **Deliverable:** `scripts/06_hybrid_rrf.py`, `results/run_hybrid.txt` (local), scores in `docs/PROGRESS.md`.
+- **Deliverable:** `scripts/06_hybrid_rrf.py`, `results/run_hybrid.txt` (local), nDCG@10, Recall@100 and MRR@10 in `docs/PROGRESS.md`.
 - **Done when:** hybrid uses RRF with k = 60 over the two 1,000-passage lists, and its scores are written next to BM25 and mDPR. MIRACL's own hybrid is 0.654, but it merges scores differently, so ours may differ. We report ours as it is.
 
 ## Step 6: Energy pilot with `perf`
 - **Deliverable:** `scripts/07_measure.sh` (or `.py`), `docs/measurement_protocol.md` (the exact steps and settings), raw outputs in `results/pilot/`.
+- **Use the 1,631 training queries for the pilot, not the 411 dev queries.** The proposal says training queries serve only for script and timing tests.
 - **Done when:** we know (a) whether the counter can be switched on only around the query stage, (b) how many passes of 411 queries make a run last at least 30 seconds, (c) the idle power and its spread on that day. If the on/off control fails, the fallback is to measure a run with zero queries and subtract it. The decision is written in the protocol.
 
 ## Step 7: Full energy runs
-- **Deliverable:** raw `perf` files in `results/perf/` (never deleted) and `results/run_log.csv` (one line per run: method, repetition, start time, passes, seconds, joules, idle reading).
+- **Deliverable:** raw `perf` files in `results/perf/` (never deleted) and `results/run_log.csv` (one line per run: method, repetition, start time, passes, seconds, joules, idle reading, latency per query = seconds / (passes x 411)).
 - **Done when:** each of the 3 methods has 10 valid repetitions (at least 5), in random order, with cool-downs. Bad runs are marked, not deleted.
 
 ## Step 8: Build-stage energy
-- **Deliverable:** `results/build_energy.csv`: (a) BM25 index built locally with `perf`, (b) a local sample of passages encoded with `perf`, scaled to the full corpus, (c) FAISS build energy, (d) all index sizes from `du`.
+- **Deliverable:** `results/build_energy.csv`: (a) BM25 index built locally with `perf` and Pyserini's Bengali analyzer (`bn`), as the proposal says, (b) a local sample of passages encoded with `perf`, scaled to the full corpus, (c) FAISS build energy, (d) all index sizes from `du`.
 - **Done when:** every build number has a repetition count and a note on how it was measured. Kaggle energy is never mixed in. The scaled encoding energy is labelled "estimated".
 
 ## Step 9: Analysis
@@ -74,3 +80,27 @@ sample from 5,000 to 2,000 passages, (3) the MRR@10 extra metric. Never cut the 
 Each step uses the same routine: patch from Claude, apply, `rm *.patch`, run, send the output
 to Claude for review, commit, push. Claude adds the review to `docs/REVIEW.md` and the push to
 `docs/PROGRESS.md`.
+
+---
+## Checklist: what the submitted proposal promises
+
+| Promise in the proposal | Where | Step |
+|---|---|---|
+| Bengali MIRACL: 297,265 passages, 411 dev queries, counts checked, original ids kept | Block 1 | 1, 3 |
+| Training queries only for script and timing tests | Block 1 | 6 |
+| BM25 built with Pyserini, Bengali analyzer | Block 2 | 1, 8 |
+| mDPR `castorini/mdpr-tied-pft-msmarco-ft-miracl-bn`, 768-number vectors, exact FAISS index (about 0.91 GB) | Block 2 | 2, 3 |
+| Kaggle GPU may make the vectors; local encoding energy estimated from samples | Block 2 | 3, 8 |
+| Hybrid by RRF with k = 60, 1,000 passages per method | Block 2 | 5 |
+| Energy with `perf`, whole processor package, in joules | Block 3 | 6, 7 |
+| Indexing and query energy measured separately; loading excluded; idle subtracted (Eq. 2) | Block 3 | 6, 7, 8 |
+| Same settings every session: charger, fixed power mode, apps closed, network off | Block 4 | 6 |
+| Settling period, idle reading, warm-up, at least 30 s per measurement | Block 4 | 6, 7 |
+| 10 repetitions (at least 5), random order, cool-downs, all runs kept, small pilot first | Block 4 | 6, 7 |
+| nDCG@10, Recall@100, MRR@10 (supplement) | Block 5 | 4, 5 |
+| Indexing energy, query energy, energy per query, latency, index size | Block 5 | 7, 8 |
+| BM25 and mDPR first checked against published Bengali scores | Block 5 | 1, 4 |
+| Pairwise comparison, incremental cost (Eq. 3), dominated methods set aside | Block 6 | 9 |
+| Median, mean, SD, 95% CI; Mann-Whitney; Wilcoxon; multiple-comparison correction | Block 7 | 9 |
+| Table and quality-energy plot of the three methods | Block 7 | 9 |
+| Limits stated: one laptop, no physical meter, no training energy | Block 7 | 10 |
