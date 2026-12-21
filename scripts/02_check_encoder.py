@@ -38,8 +38,8 @@ def passage(doc):
 
 
 # pick queries that have at least one correct passage
-qids = random.sample([q for q in sorted(qrels) if q in topics and any(r > 0 for r in qrels[q].values())], N_QUERIES)
-pos = {q: {d for d, r in qrels[q].items() if r > 0} for q in qids}
+qids = random.sample([q for q in sorted(qrels) if q in topics and any(int(r) > 0 for r in qrels[q].values())], N_QUERIES)
+pos = {q: {d for d, r in qrels[q].items() if int(r) > 0} for q in qids}
 
 pool = {}
 for q in qids:
