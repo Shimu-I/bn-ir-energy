@@ -7,6 +7,7 @@ BM25 vs mDPR vs Hybrid (RRF) on Bengali MIRACL. Energy is measured with Linux `p
 - `scripts/`  code, numbered in the order you run it
 - `results/`  small result files and raw `perf` outputs (keep them all)
 - `paper/`    the Overleaf proposal
+- `notebooks/`  Kaggle notebooks, clean and with outputs (log in `docs/NOTEBOOKS.md`)
 - `docs/`     `PLAN.md` (steps), `PROGRESS.md` (push log), `REVIEW.md` (reviews), `tools.md` (installed tools)
 - `data/`, `indexes/`  big files, created locally, NOT on GitHub
 
@@ -30,10 +31,8 @@ Our result: nDCG@10 0.5079, Recall@100 0.9088.
 ### Dense vectors (mDPR)
 ```
 python scripts/02_check_encoder.py   # laptop: which pooling and format work best
-# then on Kaggle (GPU + Internet on), with the winner from the line above:
-#   !git clone https://github.com/Shimu-I/bn-ir-energy
-#   !python bn-ir-energy/scripts/03_encode_kaggle.py --pooling cls --fmt pair
-# download /kaggle/working/vectors and put the files in data/vectors/
+# then on Kaggle (GPU + Internet on): import and run notebooks/step3_kaggle_encode.ipynb
+# download vectors_download.zip and unzip it into data/vectors/
 python scripts/04_build_faiss.py     # -> indexes/mdpr_flat.faiss
 ```
 

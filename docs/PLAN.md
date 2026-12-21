@@ -43,9 +43,9 @@ sample from 5,000 to 2,000 passages. Every metric and test named in the proposal
 - **Result:** `cls` pooling, `pair` format (title and text together). MRR@10 0.975 on a 20-query sample.
 
 ## Step 3: Encode on Kaggle and build the FAISS index
-- **Deliverable:** `data/vectors/` (297,265 vectors in shards), `indexes/mdpr_flat.faiss` (about 0.91 GB). Both stay on your laptop, not on GitHub. A short note in `docs/PROGRESS.md` with encoding time and the file size.
-- **Done when:** `04_build_faiss.py` prints `vectors: (297265, 768)`.
-- **How:** Kaggle test with `--limit 2000`, then the full run, download, build the index.
+- **Deliverable:** `notebooks/step3_kaggle_encode.ipynb` (the full Kaggle notebook) and, after the run, the executed copy `notebooks/step3_kaggle_encode_run1.ipynb`; `results/step3_encode_log.json`; a row in `docs/NOTEBOOKS.md`; `data/vectors/` (297,265 vectors in shards) and `indexes/mdpr_flat.faiss` (about 0.91 GB), both on your laptop only. A short note in `docs/PROGRESS.md` with encoding time and file size.
+- **Done when:** the notebook prints `ALL CHECKS PASSED` and `04_build_faiss.py` prints `vectors: (297265, 768)`.
+- **How:** run the notebook on Kaggle (test run, full run, checks, zip), download, build the index.
 
 ## Step 4: mDPR search and quality score
 - **Deliverable:** `scripts/05_mdpr_search.py`, `results/run_mdpr.txt` (local), nDCG@10, Recall@100 and MRR@10 written in `docs/PROGRESS.md` (BM25 gets its MRR@10 here too: `trec_eval -M 10 -m recip_rank`).
