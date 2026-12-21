@@ -48,10 +48,13 @@ sample from 5,000 to 2,000 passages. Every metric and test named in the proposal
 - **How:** run the notebook on Kaggle (test run, full run, checks, zip), download, build the index.
 
 ## Step 4: mDPR search and quality score
+- **Scripts:** `scripts/05_mdpr_search.py` (search) and `scripts/evaluate.sh` (nDCG@10, Recall@100, MRR@10 for any run file).
+- **Result:** nDCG@10 0.6860, Recall@100 0.9477, MRR@10 0.7081 (see `results/scores.csv`).
 - **Deliverable:** `scripts/05_mdpr_search.py`, `results/run_mdpr.txt` (local), nDCG@10, Recall@100 and MRR@10 written in `docs/PROGRESS.md` (BM25 gets its MRR@10 here too: `trec_eval -M 10 -m recip_rank`).
 - **Done when:** the run covers all 411 queries with 1,000 passages each, and the scores are sensible. The proposal quotes 0.443 for zero-shot mDPR. Ours is fine-tuned on Bengali, so it should be near that or higher. If it is far below, we check the pooling before going on.
 
 ## Step 5: Hybrid (RRF) search and quality score
+- **Script:** `scripts/06_hybrid_rrf.py` merges the two run files for the quality scores only. The energy-measured hybrid (Step 7) runs both searches live and merges them the same way.
 - **Deliverable:** `scripts/06_hybrid_rrf.py`, `results/run_hybrid.txt` (local), nDCG@10, Recall@100 and MRR@10 in `docs/PROGRESS.md`.
 - **Done when:** hybrid uses RRF with k = 60 over the two 1,000-passage lists, and its scores are written next to BM25 and mDPR. MIRACL's own hybrid is 0.654, but it merges scores differently, so ours may differ. We report ours as it is.
 

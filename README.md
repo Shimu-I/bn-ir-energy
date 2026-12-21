@@ -33,13 +33,18 @@ Our result: nDCG@10 0.5079, Recall@100 0.9088.
 python scripts/02_check_encoder.py   # laptop: which pooling and format work best
 # then on Kaggle (GPU + Internet on): import and run notebooks/step3_kaggle_encode.ipynb
 # download vectors_download.zip and unzip it into data/vectors/
-python scripts/04_build_faiss.py     # -> indexes/mdpr_flat.faiss
+python scripts/04_build_faiss.py     # -> indexes/mdpr_flat.faiss   (or: bash scripts/step3_local.sh data/vectors_download.zip)
+python scripts/05_mdpr_search.py     # -> results/run_mdpr.txt
+bash scripts/evaluate.sh results/run_mdpr.txt     # nDCG@10, Recall@100, MRR@10
+python scripts/06_hybrid_rrf.py      # BM25 + mDPR with RRF -> results/run_hybrid.txt
+bash scripts/evaluate.sh results/run_hybrid.txt
 ```
 
 ## Progress
 - [x] Setup, model check, BM25 run
-- [ ] Encode passages (Kaggle GPU), FAISS index
-- [ ] mDPR + Hybrid-RRF runs
+- [x] Encode passages (Kaggle GPU), FAISS index
+- [x] mDPR run (nDCG@10 0.6860)
+- [ ] Hybrid-RRF run
 - [ ] perf pilot
 - [ ] Full energy runs
 - [ ] Analysis, update paper

@@ -43,10 +43,19 @@ energy, 10 repetitions (at least 5), pilot first, preliminary 47.35 J idle and 2
 - Zip size 0.85 GB. This is expected: 297,265 x 768 x 4 bytes is about 0.91 GB, and the zip is slightly smaller.
 - The model downloaded twice in two file formats (`pytorch_model.bin` and `model.safetensors`). It is harmless. The Hugging Face warning about unauthenticated requests is also harmless.
 - The Kaggle time is for time only. It is not energy and is never used as energy in the paper.
-- **Still open:** the FAISS index on the laptop (expect `vectors: (297265, 768)` and an index of about 0.91 GB). Whether `cls` pooling is right is only proven in Step 4, on all 411 dev queries.
+- **FAISS index built on the laptop (22 Dec):** `vectors: (297265, 768)`, index file 871 MB (297,265 x 768 x 4 bytes = 0.91 GB decimal), ids file 2.6 MB. Step 3 is done.
+- **Still open:** whether `cls` pooling is right is only proven in Step 4, on all 411 dev queries.
+- A mistake to avoid: the downloaded zip first landed in the repo folder. `*.zip` is now in `.gitignore`.
 
 ## Step 4: mDPR search
-**To check:** 411 queries and 1,000 results each, scores near or above 0.443, query encoding uses the same model, and the search is exact.
+**Verdict: good. The pooling is right.**
+- All 411 queries ran with 1,000 passages each.
+- nDCG@10 0.6860, Recall@100 0.9477, MRR@10 0.7081. This is clearly above zero-shot mDPR (0.443) and above BM25 (0.5079), so `cls` pooling with the title-plus-text format works. No re-encoding is needed.
+- Fine-tuning on Bengali matters a lot: +0.243 nDCG@10 over the zero-shot number in the proposal (a different model, so only a rough comparison), and +0.178 over BM25 on our own run. This fits Litschko et al. [6], who found that fine-tuning helps.
+- Effect on the story: the proposal's graph shows zero-shot mDPR below BM25. Our tuned model is far above it. So RQ3 ("is the hybrid worth its extra energy") is now a real question, because the dense model alone is already strong.
+- BM25 also got its MRR@10 here (0.5362).
+- **Do not read the timings as results.** One uncontrolled pass: query encoding 9.9 s and search 0.9 s for 411 queries, against 17.7 s for BM25 in Step 1. They include warm-up, nothing was repeated and no energy was measured. They only show that the energy runs will be quick. The offline cost (encoding 297,265 passages, 13.6 min on a GPU) is the big cost for mDPR.
+- One thing to keep in mind for Step 6: the first call of each method includes warm-up. The protocol must warm up before measuring.
 
 ## Step 5: Hybrid RRF
 **To check:** k = 60, rank starts at 1, passages found by only one method still count, ties handled the same way each time.

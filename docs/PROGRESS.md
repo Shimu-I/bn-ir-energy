@@ -27,9 +27,9 @@ GitHub counts a commit as yours only if its email is on your GitHub account.
 |---|---|---|
 | 1 | Setup and BM25 baseline | Done |
 | 2 | Encoder check | Done |
-| 3 | Kaggle encoding and FAISS index | In progress: Kaggle encoding done (all checks passed); FAISS index on the laptop still to do |
-| 4 | mDPR search | Not started |
-| 5 | Hybrid RRF | Not started |
+| 3 | Kaggle encoding and FAISS index | Done |
+| 4 | mDPR search | Done |
+| 5 | Hybrid RRF | In progress: script ready, run and scores still to do |
 | 6 | Energy pilot | Not started |
 | 7 | Full energy runs | Not started |
 | 8 | Build-stage energy | Not started |
@@ -59,6 +59,12 @@ The Kaggle run has not happened yet, so those files do not exist. History is not
 | BM25 Recall@100 | 0.9088 | MIRACL paper 0.909 |
 | Encoder choice | cls pooling, pair format | 20-query test: MRR@10 0.975 |
 | mDPR checkpoint | exists, BertModel, 768 dimensions, 711 MB | |
+| BM25 MRR@10 (Step 4) | 0.5362 | no published value to compare |
+| mDPR fine-tuned, nDCG@10 (Step 4) | 0.6860 | zero-shot mDPR 0.443, BM25 0.508 (MIRACL paper) |
+| mDPR fine-tuned, Recall@100 (Step 4) | 0.9477 | zero-shot 0.819, BM25 0.909 |
+| mDPR fine-tuned, MRR@10 (Step 4) | 0.7081 | |
+| One uncontrolled CPU pass over 411 queries (not energy) | mDPR: encode queries 9.9 s + search 0.9 s; BM25: 17.7 s | single runs, only a first look |
+| FAISS index (Step 3) | 297,265 x 768 vectors; `indexes/mdpr_flat.faiss` 871 MB (0.91 GB in decimal units), ids file 2.6 MB | laptop only, not on GitHub |
 | Kaggle encoding (Step 3) | 297,265 vectors in 816 s (13.6 min) on a Tesla T4, about 364 passages per second; all checks passed; zip 0.85 GB | `results/step3_encode_log.json` |
 
 ## Notes by step

@@ -17,3 +17,6 @@ Delete each patch file right after applying it. Never commit a patch file.
 | 10 | `10-step3-local-script.patch` | `scripts/step3_local.sh`, `scripts/progress.sh`, this patch log | f7f520e |
 | 11 | `11-push-log-fix.patch` | Push log by commit, plan counts pushes by commit | next push |
 | 12 | `12-kaggle-run1.patch` | Executed Kaggle notebook, encode log, notebook log, review of the run, progress script fix | next push |
+| 13 | `13-step4-mdpr-search.patch` | `05_mdpr_search.py`, `evaluate.sh`, Step 3 marked done | next push |
+| 14 | `14-step4-results.patch` | Step 4 scores in `results/scores.csv`, progress and review | next push |
+| 15 | `15-step5-hybrid-rrf.patch` | `06_hybrid_rrf.py` (RRF, k = 60, top 1,000) | next push |
