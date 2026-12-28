@@ -11,3 +11,5 @@ __pycache__/
 results/run_*.txt
 *.patch
 *.zip
+# private notes, only on the laptop
+docs/faculty_suggestions/
