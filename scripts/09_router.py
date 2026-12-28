@@ -18,7 +18,8 @@ Usage:  python scripts/09_router.py
         python scripts/09_router.py --synthetic      # fake data, only to test the code
 """
 import argparse, re, subprocess, sys, warnings
-import numpy as np, pandas as pd
+import joblib, numpy as np, pandas as pd
+from router_features import IDF_NAMES, TEXT_NAMES, IdfFeatures, text_features
 from sklearn.ensemble import GradientBoostingClassifier, RandomForestClassifier
 from sklearn.linear_model import LogisticRegression
 from sklearn.model_selection import GridSearchCV, KFold
@@ -49,30 +50,11 @@ def per_query(run, metric):
     return res
 
 
-def text_features(q):
-    words = q.split()
-    return [len(q), len(words), np.mean([len(w) for w in words]) if words else 0,
-            sum(c.isdigit() for c in q), sum(("a" <= c.lower() <= "z") for c in q),
-            sum(not c.isalnum() and not c.isspace() for c in q),
-            sum("\u0980" <= c <= "\u09ff" for c in q)]          # Bengali letters
-
-
 def index_features(queries):
-    """Word rarity (document frequency) from the BM25 index. Optional: skipped if it cannot be read."""
+    """Word rarity from the BM25 index. Optional: skipped if the index cannot be read."""
     try:
-        from pyserini.index.lucene import LuceneIndexReader
-        from pyserini.analysis import Analyzer, get_lucene_analyzer
-        reader = LuceneIndexReader.from_prebuilt_index("miracl-v1.0-bn")
-        an = Analyzer(get_lucene_analyzer(language="bn"))
-        N = reader.stats()["documents"]
-        rows = []
-        for q in queries:
-            idf = []
-            for t in an.analyze(q):
-                df = reader.get_term_counts(t, analyzer=None)[0]
-                idf.append(np.log((N + 1) / (df + 1)))
-            rows.append([np.mean(idf), np.max(idf), np.min(idf)] if idf else [0, 0, 0])
-        return np.array(rows), ["idf_mean", "idf_max", "idf_min"]
+        idf = IdfFeatures()
+        return np.array([idf(q) for q in queries]), IDF_NAMES
     except Exception as e:
         print(f"WARNING: index features not used ({type(e).__name__}: {e})")
         return None, []
@@ -93,7 +75,7 @@ else:
     rec = pd.DataFrame({m: pd.Series(per_query(f"results/run_{m}.txt", "recall_100")) for m in METHODS}).reindex(qids).fillna(0)
 
 X = np.array([text_features(q) for q in queries], dtype=float)
-names = ["n_chars", "n_words", "avg_word_len", "n_digits", "n_latin", "n_punct", "n_bengali"]
+names = list(TEXT_NAMES)
 if not a.synthetic:
     Xi, ni = index_features(queries)
     if Xi is not None:
@@ -150,6 +132,12 @@ best = rt.ndcg_at_10.max()
 cand = rt[rt.ndcg_at_10 >= best - 0.001].sort_values("energy_proxy_j_per_query")
 chosen = cand.iloc[0].option
 print(f"\nChosen by the rule: {chosen}")
+
+# fit the chosen model type on all 411 queries (tuning by 3-fold CV) for the live router in Step 7
+est, grid = models[chosen[len("router_"):]]
+final = GridSearchCV(est, grid, cv=3, scoring="accuracy").fit(X, y)
+joblib.dump({"model": final.best_estimator_, "names": names, "methods": METHODS}, f"{a.out_prefix}_model.joblib")
+print(f"saved the final {chosen} to {a.out_prefix}_model.joblib (quality numbers above come from cross-validation, not from this fit)")
 
 summ.to_csv(f"{a.out_prefix}_summary.csv", index=False)
 pd.DataFrame({"qid": qids, "fold": fold_of, **{f"{m}_choice": [METHODS[i] for i in choice[m]] for m in models}}) \

@@ -1,6 +1,6 @@
 """Step 7: the full energy experiment.
 
-3 methods x N repetitions (default 10) on the 411 DEV queries, in a random order
+4 methods (BM25, mDPR, hybrid, router) x N repetitions (default 10) on the 411 DEV queries, in a random order
 (fixed seed, so the order is saved and repeatable). Each run is one call of
 scripts/07_measure.py (load, warm-up, 60 s cool-down, 30 s idle, >= 30 s measured).
 Every run is kept. If it stops, start it again: finished runs are skipped.
@@ -18,7 +18,7 @@ ap.add_argument("--tag", default="final")
 ap.add_argument("--dry-run", action="store_true")
 a = ap.parse_args()
 
-plan = [(m, r) for r in range(1, a.reps + 1) for m in ("bm25", "mdpr", "hybrid")]
+plan = [(m, r) for r in range(1, a.reps + 1) for m in ("bm25", "mdpr", "hybrid", "router")]
 random.Random(a.seed).shuffle(plan)
 
 runs = "results/perf/runs.csv"

@@ -3,7 +3,7 @@
 One process = one run:  load (not measured) -> warm-up pass (not measured)
 -> cool-down -> idle window -> measured window -> one row in results/perf/runs.csv
 
-Methods: idle | bm25 | mdpr | hybrid.  Queries are handled one at a time
+Methods: idle | bm25 | mdpr | hybrid | router (the router picks one of the three for each query).  Queries are handled one at a time
 (batch = 1) so we get the cost of an online query.
 
 Examples
@@ -15,7 +15,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 import perf_tools as pt
 
 ap = argparse.ArgumentParser()
-ap.add_argument("--method", required=True, choices=["idle", "bm25", "mdpr", "hybrid"])
+ap.add_argument("--method", required=True, choices=["idle", "bm25", "mdpr", "hybrid", "router"])
 ap.add_argument("--split", default="train", choices=["train", "dev"],
                 help="train = pilot (proposal: training queries are for script and timing tests); dev = final runs")
 ap.add_argument("--nq", type=int, default=411, help="number of queries in one pass")
@@ -67,10 +67,10 @@ if a.method != "idle":
     queries = [t["title"] for t in list(topics.values())[:a.nq]]
     print(f"{len(queries)} queries from {used}")
 
-    if a.method in ("bm25", "hybrid"):
+    if a.method in ("bm25", "hybrid", "router"):
         from pyserini.search.lucene import LuceneSearcher
         bm = LuceneSearcher.from_prebuilt_index("miracl-v1.0-bn"); bm.set_language("bn")
-    if a.method in ("mdpr", "hybrid"):
+    if a.method in ("mdpr", "hybrid", "router"):
         import faiss, numpy as np, torch
         from transformers import AutoModel, AutoTokenizer
         torch.set_grad_enabled(False)
@@ -95,8 +95,24 @@ if a.method != "idle":
                 s[d] = s.get(d, 0.0) + 1.0 / (k + r)
         return sorted(s, key=lambda d: (-s[d], d))[:1000]
 
-    one = {"bm25": sparse, "mdpr": dense,
-           "hybrid": lambda q: rrf([sparse(q), dense(q)]) if a.method == "hybrid" else None}[a.method]
+    def hybrid(q):
+        return rrf([sparse(q), dense(q)])
+
+    route = None
+    if a.method == "router":
+        # features, prediction and the chosen search are all inside the measured window
+        import joblib
+        from router_features import IdfFeatures, text_features
+        pack = joblib.load("results/router_model.joblib")
+        idf = IdfFeatures() if "idf_mean" in pack["names"] else None
+        chosen_by_router = {"bm25": sparse, "mdpr": dense, "hybrid": hybrid}
+
+        def route(q):
+            f = text_features(q) + (idf(q) if idf else [])
+            m = pack["methods"][int(pack["model"].predict([f])[0])]
+            return chosen_by_router[m](q)
+
+    one = {"bm25": sparse, "mdpr": dense, "hybrid": hybrid, "router": route}[a.method]
 
     def passes_for(min_s):
         t0 = time.perf_counter(); n = 0; p = 0
