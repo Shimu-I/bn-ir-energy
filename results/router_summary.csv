@@ -1,0 +1,9 @@
+option,ndcg_at_10,recall_at_100,energy_proxy_j_per_query,share_bm25_mdpr_hybrid
+always_bm25,0.5079,0.9088,0.299,1.00/0.00/0.00
+always_mdpr,0.686,0.9477,2.049,0.00/1.00/0.00
+always_hybrid,0.6864,0.9942,2.281,0.00/0.00/1.00
+random_choice,0.626,0.9497,1.542,//
+perfect_choice (upper limit),0.8212,0.9782,1.593,0.29/0.45/0.26
+router_logreg,0.6713,0.9479,1.799,0.15/0.77/0.08
+router_random_forest,0.6739,0.9438,1.79,0.16/0.79/0.06
+router_grad_boost,0.6551,0.9447,1.71,0.21/0.67/0.12
