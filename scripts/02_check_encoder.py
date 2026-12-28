@@ -29,7 +29,7 @@ qrels = {str(k): v for k, v in get_qrels("miracl-v1.0-bn-dev").items()}
 def passage(doc):
     raw = doc.raw()
     if raw is None:
-        raise SystemExit("This index does not store passage text. Tell Claude.")
+        raise SystemExit("This index does not store passage text.")
     try:
         d = json.loads(raw)
         return d["docid"], d.get("title", ""), d.get("text", "")

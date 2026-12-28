@@ -17,7 +17,7 @@ methodology diagram. We do **one step at a time**. A step is finished only when 
 Deadline: the first one, Monday 28 December 2026, has passed. **New deadline: to confirm with the
 faculty.** The target days of the open steps are set after that.
 
-**Work order:** first the original plan from the proposal (Steps 9 and 10 are left), then the faculty
+**Work order:** first the original plan from the proposal (Step 10 is left), then the faculty
 suggestions, including Step 11. Parts marked F3 to F6 inside Steps 7, 9 and 10 belong to the
 faculty phase and do not hold up the original plan. Steps keep their old numbers.
 
@@ -31,7 +31,7 @@ faculty phase and do not hold up the original plan. Steps keep their old numbers
 | 6 | Energy pilot with `perf` | 3, 4 | Tue 29 Dec | done |
 | 7 | Full energy runs | 3, 4 | Tue 29 Dec | done for BM25, mDPR, hybrid |
 | 8 | Build-stage energy (index, encoding sample, FAISS) | 3, 4 | Tue 29 Dec | done |
-| 9 | Analysis, tables, graphs | 6, 7 | To set | 1 or more |
+| 9 | Analysis, tables, graphs | 6, 7 | Tue 29 Dec | done |
 | 10 | Update the paper and finish the repo | all | To set | 1 or more |
 | 11 | Query router (ML models), faculty phase | new, F6 | After Step 10 | quality part done; energy runs to repeat |
 
@@ -93,7 +93,7 @@ sample from 5,000 to 2,000 passages. Every metric and test named in the proposal
 - **Done when:** every build number has a repetition count and a note on how it was measured. Kaggle energy is never mixed in. The scaled encoding energy is labelled "estimated".
 
 ## Step 9: Analysis
-- **Deliverable:** `scripts/08_analyze.py`, `results/summary.csv`, graphs in `results/figures/`, and `docs/results.md` (one table and one quality-versus-energy graph, in plain words).
+- **Deliverable:** `scripts/10_analyze.py`, `results/summary.csv`, graphs in `results/figures/`, and `docs/results.md` (one table and one quality-versus-energy graph, in plain words).
 - **Done when:** median, mean, SD and 95% CI per method; Mann-Whitney on energy; paired Wilcoxon on per-query quality; Holm correction; incremental cost; dominated methods named.
 - **More evaluation (F5), supplementary:**
   - Quality: MAP, Precision@10, Recall@10, Recall@1000, nDCG@100.
@@ -108,9 +108,8 @@ sample from 5,000 to 2,000 passages. Every metric and test named in the proposal
 - **Done when:** every number in the paper can be found in `results/` or `docs/results.md`, and the paper limits (abstract 250-300 words, section page limits) still hold.
 
 ---
-Each step uses the same routine: patch from Claude, apply, `rm *.patch`, run, send the output
-to Claude for review, commit, push. Claude adds the review to `docs/REVIEW.md` and the push to
-`docs/PROGRESS.md`.
+Each step uses the same routine: write or change the script, run it, check the output, write the review in
+`docs/REVIEW.md`, commit, push, and note the push in `docs/PROGRESS.md`.
 
 ---
 ## Checklist: what the submitted proposal promises

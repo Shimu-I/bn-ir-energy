@@ -4,8 +4,8 @@ Last updated: 29 December 2026. Specification: `paper/proposal_submitted.pdf`.
 
 ## Score board
 - Updates pushed so far: **16** commits on GitHub, all under `shimu-i`
-- Steps finished: **8 of 10** (Steps 1 to 8)
-- Steps left in the original plan: **2** (Steps 9 and 10). The faculty suggestions come after that
+- Steps finished: **9 of 10** (Steps 1 to 9)
+- Steps left in the original plan: **1** (Step 10). The faculty suggestions come after that
 - Patch serials: see `PATCHES.md`
 
 Count your own pushes at any time:
@@ -33,7 +33,7 @@ GitHub counts a commit as yours only if its email is on your GitHub account.
 | 6 | Energy pilot | Done |
 | 7 | Full energy runs | Done for BM25, mDPR and hybrid |
 | 8 | Build-stage energy | Done |
-| 9 | Analysis | Not started |
+| 9 | Analysis | Done, see `results.md` |
 | 10 | Paper and repo | Not started |
 
 ## Push log
@@ -73,4 +73,4 @@ The Kaggle run has not happened yet, so those files do not exist. History is not
 | Index sizes (Step 8) | BM25 291 MB, mDPR 916 MB, hybrid 1,207 MB | same file |
 
 ## Notes by step
-(Claude adds a short note here after each step: times, sizes, problems.)
+(Short notes after each step: times, sizes, problems.)

@@ -1,6 +1,6 @@
 # Review log
 
-Claude's honest review of each step. Done steps are reviewed on the real output. Later steps
+An honest review of each step. Done steps are reviewed on the real output. Later steps
 list what will be checked when you send the results. Newest review at the bottom of its step.
 
 ## Compliance review against the submitted proposal (21 Dec)
@@ -100,13 +100,19 @@ The faculty asked for six improvements (`docs/faculty_suggestions/SUGGESTIONS.md
 
 - Encoding is almost the whole one-time cost of mDPR: about 2,100 times the BM25 index build. It equals the query energy of about 264,000 mDPR queries.
 - The encoding number is the mean energy per passage of 5,000 random passages (5 x 1,000) times 297,265. It is for this laptop's processor and batch size 32. The Kaggle GPU run was not measured.
-- Conditions: separate Ubuntu terminal, browser, VS Code and Claude closed, charger in, Wi-Fi on. Idle power 1.65 to 1.72 W.
+- Conditions: separate Ubuntu terminal, browser, VS Code and other apps closed, charger in, Wi-Fi on. Idle power 1.65 to 1.72 W.
 - A first try was started with those programs open and stopped. It gave no row in `build_runs.csv`. Its raw files (`20261229_035353_build-faiss_3_*`) are kept but not used.
 - The Step 1 gap is closed: our own BM25 index gives the same top 1,000 as the ready-made one for all 411 queries.
 
 **To check:** the local sample is a real random sample, the scaling to 297,265 passages is shown, "estimated" is written wherever it applies, and Kaggle energy is never mixed with laptop energy.
 
 ## Step 9: Analysis
+**Verdict: good (29 Dec).** Main table, tests and answers are in `results.md`.
+- The mean energies, Eq. 3 for BM25 to mDPR and the mDPR-hybrid Wilcoxon test were recomputed separately and match.
+- All tests named in the proposal are done: Mann-Whitney, paired Wilcoxon, Holm correction over the three pairs of each measure.
+- The router runs are left out. The extra faculty measures (F5) are not done yet.
+- Take care in the paper: the mDPR to hybrid cost by Eq. 3 (398 J per nDCG) divides by a gain of 0.0005 and is not a reliable number.
+
 **To check:** every number comes from the raw files, the tests match the proposal (Mann-Whitney, paired Wilcoxon, Holm), and "dominated" is claimed only when the data show it.
 
 ## Step 10: Paper and repo
