@@ -1,0 +1,81 @@
+% Table 1: literature review, for the Springer LNCS class (llncs.cls).
+%
+% Preamble:    \usepackage{booktabs}
+%              \usepackage{array}
+% In the text: \input{related_work_table}   and   Table~\ref{tab:literature}
+% References:  \bibliographystyle{splncs04}  \bibliography{references}
+%              (copy docs/references.bib next to the main .tex file)
+
+\begin{table}[t]
+\caption{Summary of the reviewed literature, its gaps and its relevance to this study.}
+\label{tab:literature}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\begin{tabular}{@{}L{0.18\textwidth}L{0.31\textwidth}L{0.08\textwidth}L{0.16\textwidth}L{0.19\textwidth}@{}}
+\toprule
+\textbf{Paper} & \textbf{Summary} & \textbf{Energy measured} & \textbf{Research gap} & \textbf{Relevance to this study} \\
+\midrule
+Cao et al. (2020) \cite{cao-etal-2020-towards}, Energy measurement of NLP models &
+Compared software energy tools with a power meter on English question answering. Software error was 2\% to 47\%. &
+Yes & Retrieval was not tested &
+Shows why runs must be repeated and why a missing power meter is a limit \\
+\addlinespace
+Das et al. (2022) \cite{das-etal-2022-revisiting}, Revisiting Anwesha &
+Improved a Bangla search engine with named entities and sentence re-ranking. &
+No & No runtime or energy figures &
+Shows that Bengali search has been judged by quality only \\
+\addlinespace
+Deng et al. (2026) \cite{deng-etal-2026-language}, The language--energy divide &
+Measured language model energy in 122 languages. Bengali needed 2.2 times as much per token as English. &
+Yes, GPU & Generation, not retrieval &
+Shows that English energy results cannot be assumed for Bengali \\
+\addlinespace
+Guo et al. (2026) \cite{10.1145/3786581.3786932}, Energy-saving techniques in RAG &
+Tested nine configurations of an English RAG system. Seven saved energy, two of them without harming accuracy. &
+Yes & One English dataset &
+Guides our repeated runs, cool-down and statistical tests \\
+\addlinespace
+Kim et al. (2026) \cite{kim-etal-2026-qudar}, QuDAR &
+Weights sparse and dense retrievers for each query. Usually beat the best single retriever on English data. &
+No & Energy cost of hybrid retrieval &
+Supports testing a hybrid with Reciprocal Rank Fusion \\
+\addlinespace
+Litschko et al. (2022) \cite{10.1007/s10791-022-09406-x}, Cross-lingual retrieval with multilingual encoders &
+Compared multilingual encoders in five European languages. In-domain fine-tuning helped. &
+No & No Bengali; only slowdown reported &
+Supports using a fine-tuned mDPR \\
+\addlinespace
+Liu, W. et al. (2025) \cite{liu-etal-2025-xrag}, XRAG &
+Built a cross-lingual RAG benchmark in five languages. Accuracy was below the English baselines. &
+No & Tests answers, not retrieval; no Bengali &
+Shows that results depend on language \\
+\addlinespace
+Liu, Z. et al. (2022) \cite{liu-etal-2022-dimension}, Conditional autoencoder &
+Cut dense vectors from 768 to 128 dimensions. The index fell from 26.0 to 4.3 GB with little quality loss. &
+No & Energy effect of smaller vectors &
+Shows the storage cost of dense retrieval \\
+\addlinespace
+Park and Lee (2025) \cite{park-lee-2025-investigating}, Language preference in RAG &
+Found that retrievers prefer the query language and English. &
+No & No Bengali, BM25 or hybrid &
+Shows that dense retrieval depends on language \\
+\addlinespace
+Ranaldi et al. (2026) \cite{ranaldi-etal-2026-multilingual}, Multilingual RAG &
+Retrieved in many languages, including Bengali, and translated the documents, which improved answers. &
+No & Dense retrieval only; cost not measured &
+Uses Bengali data but leaves its cost open \\
+\addlinespace
+Scells et al. (2022) \cite{10.1145/3477495.3531766}, Reduce, reuse, recycle &
+Measured emissions of retrieval pipelines on MS MARCO. BM25 was far below neural methods. &
+Yes & One English collection &
+Closest energy study; separates offline and online cost, as we do \\
+\addlinespace
+Zhang et al. (2023) \cite{zhang-etal-2023-miracl}, MIRACL &
+Built a retrieval benchmark in 18 languages, including Bengali, with BM25, mDPR and hybrid baselines. &
+No & No energy or compute cost &
+Provides our data, judgments and the published BM25 score \\
+\bottomrule
+\end{tabular}
+\end{table}

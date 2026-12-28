@@ -34,6 +34,8 @@ Tested here with the software event `task-clock` (only the enabled part was coun
 - Browser and VS Code closed; sleep blocked with `systemd-inhibit`; laptop charging.
 - **Wi-Fi must be on**, although the proposal says network off: Pyserini downloads its index list when it is imported and the run fails without it. This happens during loading, outside the measured windows. `HF_HUB_OFFLINE=1` was set. See `REVIEW.md`, Step 7.
 - Keep Wi-Fi on for all later runs too, so the conditions stay the same.
+- Power mode: Balanced during all runs, confirmed by the author from the Ubuntu power settings; the run files do not record it. "Automatic Power Saver" was on, but it only acts when the battery is low, and the battery was at 67% or more during the runs.
+- Charger: the battery history shows no discharging during Step 7 (01:39 to 03:36) or Step 8 (03:58 to 04:36). The charger was out only between and after them (about 03:39 to 03:53, and from 04:44).
 
 ## Step 8: build-stage energy
 Same idea as the query runs: load, 60 s cool-down, 30 s idle, then a measured window of at least 30 s. 5 repetitions per stage, random order (seed 42), all runs kept in `results/perf/build_runs.csv`. Same conditions, Wi-Fi on.
