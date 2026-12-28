@@ -1,11 +1,11 @@
 # Progress log
 
-Last updated: 22 December 2026. Specification: `paper/proposal_submitted.pdf`.
+Last updated: 29 December 2026. Specification: `paper/proposal_submitted.pdf`.
 
 ## Score board
-- Updates pushed so far: **8** commits on GitHub, all under `shimu-i`
-- Steps finished: **2 of 10** (Steps 1 and 2)
-- Steps left: **8** (Steps 3 to 10). Each one adds at least one push when it is finished, so **at least 8 more pushes**
+- Updates pushed so far: **16** commits on GitHub, all under `shimu-i`
+- Steps finished: **7 of 10** (Steps 1 to 7)
+- Steps left in the original plan: **3** (Steps 8 to 10). The faculty suggestions come after that
 - Patch serials: see `PATCHES.md`
 
 Count your own pushes at any time:
@@ -29,9 +29,9 @@ GitHub counts a commit as yours only if its email is on your GitHub account.
 | 2 | Encoder check | Done |
 | 3 | Kaggle encoding and FAISS index | Done |
 | 4 | mDPR search | Done |
-| 5 | Hybrid RRF | In progress: script ready, run and scores still to do |
-| 6 | Energy pilot | Not started |
-| 7 | Full energy runs | Not started |
+| 5 | Hybrid RRF | Done |
+| 6 | Energy pilot | Done |
+| 7 | Full energy runs | Done for BM25, mDPR and hybrid |
 | 8 | Build-stage energy | Not started |
 | 9 | Analysis | Not started |
 | 10 | Paper and repo | Not started |
@@ -66,6 +66,9 @@ The Kaggle run has not happened yet, so those files do not exist. History is not
 | One uncontrolled CPU pass over 411 queries (not energy) | mDPR: encode queries 9.9 s + search 0.9 s; BM25: 17.7 s | single runs, only a first look |
 | FAISS index (Step 3) | 297,265 x 768 vectors; `indexes/mdpr_flat.faiss` 871 MB (0.91 GB in decimal units), ids file 2.6 MB | laptop only, not on GitHub |
 | Kaggle encoding (Step 3) | 297,265 vectors in 816 s (13.6 min) on a Tesla T4, about 364 passages per second; all checks passed; zip 0.85 GB | `results/step3_encode_log.json` |
+| Hybrid RRF (Step 5) | nDCG@10 0.6865, Recall@100 0.9942, MRR@10 0.6976 | `results/scores.csv` |
+| Net package energy per query (Step 7), mean of 10 runs | BM25 0.297 J, mDPR 2.150 J, hybrid 2.347 J | `results/perf/runs.csv`, tag `final` |
+| Latency per query (Step 7), mean of 10 runs | BM25 28 ms, mDPR 107 ms, hybrid 118 ms | same file |
 
 ## Notes by step
 (Claude adds a short note here after each step: times, sizes, problems.)

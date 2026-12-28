@@ -19,6 +19,15 @@ energy, 10 repetitions (at least 5), pilot first, preliminary 47.35 J idle and 2
 - "BM25 and mDPR are first checked against the published Bengali scores." The published mDPR number we cite (0.443) is for the zero-shot model. Ours is fine-tuned on Bengali, so only BM25 can be checked exactly. The paper should say this.
 - The proposal says "network off" during measurement. Kaggle and downloads happen outside the measured runs.
 
+## Scope change after faculty feedback (29 Dec)
+The faculty asked for six improvements (`docs/faculty_suggestions/SUGGESTIONS.md`, F1 to F6). What changes against the submitted proposal:
+- **A query router is added (F6, new Step 11).** The proposal says the study trains no new model and proposes no new retrieval algorithm. That is no longer true. The abstract, introduction, methodology and conclusion must say so. BM25, mDPR and hybrid stay unchanged.
+- **Learned fusion is not used.** The hybrid stays plain RRF with k = 60.
+- **More evaluation is added (F5).** nDCG@10 and Recall@100 stay the main metrics; the others are supplementary.
+- **An implementation and performance evaluation section (F3) and a related-work table (F4) are added to the paper.**
+
+**Risks:** 411 dev queries is a small set for training a router, so it may not beat always using mDPR. We report that if it happens. mDPR was fine-tuned on the training queries, so they are not used to train the router.
+
 ## Step 1: Setup and BM25 baseline
 **Verdict: good.**
 - BM25 matches the published Bengali numbers (0.5079 vs 0.508, 0.9088 vs 0.909). The pipeline and the evaluation are correct.
@@ -69,6 +78,16 @@ energy, 10 repetitions (at least 5), pilot first, preliminary 47.35 J idle and 2
 
 ## Step 7: Full energy runs
 **To check:** random order, cool-down between runs, no other program running, charger and power mode fixed, no run silently deleted, and Java start-up and model loading excluded from query energy.
+
+**Review of the full runs (29 Dec, 01:39 to 03:36): good for BM25, mDPR and hybrid.**
+- 40 of 40 runs finished in 118 minutes, in the fixed random order (seed 42), none failed.
+- Mean net package energy per query: BM25 0.297 J, mDPR 2.150 J, hybrid 2.347 J. The spread (SD) is about 0.5% of the mean or less, with no clear drift over time.
+- Conditions: browser and VS Code closed, sleep blocked with `systemd-inhibit`, laptop charging (battery log).
+- **Change from the proposal: Wi-Fi was on, because the runs fail without it.** The proposal says "network off". Checked on 29 Dec in a sandbox with no network: Pyserini 2.5.0 downloads its list of ready-made indexes each time it is imported, so the script stops with a network error. The mDPR model loads fine offline (`HF_HUB_OFFLINE=1`). This download is in the loading stage, before the idle and measured windows, so it is not in the query energy. Wi-Fi was on for all methods, the order was random, and idle power was measured in every run and stayed steady (1.65 to 1.73 W). So the comparison is very unlikely to be affected and the runs are kept. The paper must say Wi-Fi was on.
+- **The 10 router runs are not valid for the final comparison.** The live model was trained on the same 411 queries it was measured on, and its choices differ from the cross-validated ones for 37% of the queries. The files are kept. The runs are repeated in the faculty phase, with a model that never saw the query.
+
+## Step 11: Query router (faculty phase, after Step 10)
+**To check:** features use only the query and index statistics, no judgments and no search results; every dev query is routed by a model that did not see it; tuning happens inside the training folds; the router's own energy is counted; it is compared with always using one method.
 
 ## Step 8: Build-stage energy
 **To check:** the local sample is a real random sample, the scaling to 297,265 passages is shown, "estimated" is written wherever it applies, and Kaggle energy is never mixed with laptop energy.

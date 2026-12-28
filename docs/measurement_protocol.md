@@ -30,6 +30,11 @@ Tested here with the software event `task-clock` (only the enabled part was coun
 - Final runs (Step 7): 3 methods x 10 repetitions, random order, 60 s cool-down, every run kept.
 - BM25 uses the ready-made Pyserini index here, so index **build** energy is measured separately in Step 8.
 
+## Conditions of the final runs (29 December 2026)
+- Browser and VS Code closed; sleep blocked with `systemd-inhibit`; laptop charging.
+- **Wi-Fi must be on**, although the proposal says network off: Pyserini downloads its index list when it is imported and the run fails without it. This happens during loading, outside the measured windows. `HF_HUB_OFFLINE=1` was set. See `REVIEW.md`, Step 7.
+- Keep Wi-Fi on for all later runs too, so the conditions stay the same.
+
 ## Known limits
 - Idle power can drift between runs; that is why idle is measured in every run.
 - RAPL measures the CPU package, not the whole laptop (screen, SSD, fans are outside it).
