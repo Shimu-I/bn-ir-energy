@@ -1,0 +1,2 @@
+time,tag,method,rep,split,queries_done,passes,window_s,idle_window_s,idle_pkg_j,idle_core_j,pkg_j,core_j,idle_power_w,avg_power_w,net_pkg_j,net_j_per_query,latency_ms,perf_cmd
+20261229_010525,check,idle,1,,0,0,1.002,1.002,1.83,0.39,1.83,0.39,1.8257,1.8257,0.0,,,sudo perf
