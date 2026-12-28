@@ -1,0 +1,4 @@
+a,b,extra_j_per_query,ndcg_gain,incremental_cost_j_per_ndcg,ndcg_gain_significant,b_dominated_on
+BM25,mDPR,1.8527,0.1781,10.41,True,none
+BM25,Hybrid,2.0497,0.1786,11.48,True,none
+mDPR,Hybrid,0.197,0.0005,398.26,False,mrr_at_10

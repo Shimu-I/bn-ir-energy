@@ -1,0 +1,16 @@
+measure,a,b,mean_diff_b_minus_a,diff_ci95_low,diff_ci95_high,b_better,equal,a_better,test,p,p_holm,significant_5pct
+ndcg_at_10,BM25,mDPR,0.1781,0.1354,0.2207,240,61,110,Wilcoxon signed-rank,4.94e-15,9.87e-15,True
+ndcg_at_10,BM25,Hybrid,0.1786,0.1521,0.205,268,94,49,Wilcoxon signed-rank,2.57e-32,7.71e-32,True
+ndcg_at_10,mDPR,Hybrid,0.0005,-0.0304,0.0314,166,111,134,Wilcoxon signed-rank,0.425,0.425,False
+recall_at_100,BM25,mDPR,0.039,0.0094,0.0685,53,327,31,Wilcoxon signed-rank,0.00937,0.00937,True
+recall_at_100,BM25,Hybrid,0.0854,0.0619,0.1089,57,353,1,Wilcoxon signed-rank,3.05e-11,9.16e-11,True
+recall_at_100,mDPR,Hybrid,0.0465,0.0295,0.0634,36,375,0,Wilcoxon signed-rank,1.45e-07,2.9e-07,True
+mrr_at_10,BM25,mDPR,0.1719,0.1224,0.2213,186,142,83,Wilcoxon signed-rank,1.39e-10,2.78e-10,True
+mrr_at_10,BM25,Hybrid,0.1614,0.1281,0.1946,194,179,38,Wilcoxon signed-rank,2.68e-18,8.03e-18,True
+mrr_at_10,mDPR,Hybrid,-0.0105,-0.0481,0.0271,100,213,98,Wilcoxon signed-rank,0.608,0.608,False
+energy_j_per_query,BM25,mDPR,1.8527,,,,,,Mann-Whitney,1.08e-05,3.25e-05,True
+energy_j_per_query,BM25,Hybrid,2.0497,,,,,,Mann-Whitney,1.08e-05,3.25e-05,True
+energy_j_per_query,mDPR,Hybrid,0.197,,,,,,Mann-Whitney,1.08e-05,3.25e-05,True
+latency_ms,BM25,mDPR,79.1532,,,,,,Mann-Whitney,1.08e-05,3.25e-05,True
+latency_ms,BM25,Hybrid,90.4931,,,,,,Mann-Whitney,1.08e-05,3.25e-05,True
+latency_ms,mDPR,Hybrid,11.3399,,,,,,Mann-Whitney,1.08e-05,3.25e-05,True

@@ -48,4 +48,5 @@ bash scripts/evaluate.sh results/run_hybrid.txt
 - [x] perf pilot
 - [x] Full energy runs (BM25 0.297 J, mDPR 2.150 J, hybrid 2.347 J per query)
 - [x] Build-stage energy (`bash scripts/08_run.sh`)
-- [ ] Analysis, update paper
+- [x] Analysis (`python scripts/10_analyze.py`, results in `docs/results.md`)
+- [ ] Update paper
