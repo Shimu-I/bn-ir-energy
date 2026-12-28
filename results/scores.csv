@@ -1,3 +1,4 @@
 method,ndcg_at_10,recall_at_100,mrr_at_10,run_file,command,date
 BM25,0.5079,0.9088,0.5362,results/run_bm25.txt,bash scripts/evaluate.sh results/run_bm25.txt,2026-12-22
 mDPR (fine-tuned),0.6860,0.9477,0.7081,results/run_mdpr.txt,bash scripts/evaluate.sh results/run_mdpr.txt,2026-12-22
+Hybrid (BM25 + mDPR with RRF k=60),0.6865,0.9942,0.6976,results/run_hybrid.txt,bash scripts/evaluate.sh results/run_hybrid.txt,2026-12-22
