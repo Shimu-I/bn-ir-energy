@@ -90,6 +90,20 @@ The faculty asked for six improvements (`docs/faculty_suggestions/SUGGESTIONS.md
 **To check:** features use only the query and index statistics, no judgments and no search results; every dev query is routed by a model that did not see it; tuning happens inside the training folds; the router's own energy is counted; it is compared with always using one method.
 
 ## Step 8: Build-stage energy
+**Verdict: good (29 Dec, 03:58 to 04:36).** 15 of 15 runs finished, none failed, every row matches its raw `perf` file.
+
+| Stage | Net energy (mean of 5) | SD | Time | Size |
+|---|---|---|---|---|
+| BM25 index | 270.8 J | 0.9% | 23 s | 291 MB |
+| mDPR encoding, all passages | **estimated** 567 kJ (0.158 kWh) | 1.1% | estimated 8.0 h | - |
+| FAISS index | 10.6 J | 2.6% | 3.3 s | 916 MB with the id list |
+
+- Encoding is almost the whole one-time cost of mDPR: about 2,100 times the BM25 index build. It equals the query energy of about 264,000 mDPR queries.
+- The encoding number is the mean energy per passage of 5,000 random passages (5 x 1,000) times 297,265. It is for this laptop's processor and batch size 32. The Kaggle GPU run was not measured.
+- Conditions: separate Ubuntu terminal, browser, VS Code and Claude closed, charger in, Wi-Fi on. Idle power 1.65 to 1.72 W.
+- A first try was started with those programs open and stopped. It gave no row in `build_runs.csv`. Its raw files (`20261229_035353_build-faiss_3_*`) are kept but not used.
+- The Step 1 gap is closed: our own BM25 index gives the same top 1,000 as the ready-made one for all 411 queries.
+
 **To check:** the local sample is a real random sample, the scaling to 297,265 passages is shown, "estimated" is written wherever it applies, and Kaggle energy is never mixed with laptop energy.
 
 ## Step 9: Analysis

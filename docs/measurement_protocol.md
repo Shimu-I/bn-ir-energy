@@ -35,6 +35,20 @@ Tested here with the software event `task-clock` (only the enabled part was coun
 - **Wi-Fi must be on**, although the proposal says network off: Pyserini downloads its index list when it is imported and the run fails without it. This happens during loading, outside the measured windows. `HF_HUB_OFFLINE=1` was set. See `REVIEW.md`, Step 7.
 - Keep Wi-Fi on for all later runs too, so the conditions stay the same.
 
+## Step 8: build-stage energy
+Same idea as the query runs: load, 60 s cool-down, 30 s idle, then a measured window of at least 30 s. 5 repetitions per stage, random order (seed 42), all runs kept in `results/perf/build_runs.csv`. Same conditions, Wi-Fi on.
+
+| Stage | What is inside the window | Not measured |
+|---|---|---|
+| BM25 index | Two whole builds of the 297,265 passages (Bengali analyzer, one thread, same options as the ready-made index) | Java start, writing the passage file |
+| mDPR encoding | 1,000 random passages per repetition (5,000 in total, never the same one twice), same settings as Step 3 (cls, title + text, 256 tokens), batch 32 | Model loading, first warm-up batch |
+| FAISS index | Whole builds: add 297,265 vectors and save the file | Loading the vectors |
+
+- The encoding energy is scaled to 297,265 passages and always labelled **estimated**. Kaggle energy is never used.
+- Builds are written to the Linux disk (`~/.cache/bn-ir-energy-build`, emptied after each run), because the project is on an NTFS disk whose driver uses extra processor time.
+- BM25 always does two builds, because one takes about 30 s and the number of builds must not differ between runs.
+- Check on 29 December: our own BM25 index gives exactly the same top 1,000 as the ready-made one for all 411 dev queries (nDCG@10 0.5079).
+
 ## Known limits
 - Idle power can drift between runs; that is why idle is measured in every run.
 - RAPL measures the CPU package, not the whole laptop (screen, SSD, fans are outside it).

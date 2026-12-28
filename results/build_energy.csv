@@ -1,0 +1,7 @@
+stage,how,repetitions,net_kj_mean,net_kj_sd,seconds_mean,size_mb
+BM25 index build,measured,5,0.2708,0.0025,23.2228,291.2
+mDPR passage encoding,estimated from local samples,5,567.0517,6.1903,28855.7514,
+FAISS index build,measured,5,0.0106,0.0003,3.281,915.8
+TOTAL BM25,measured,,0.2708,,23.2228,291.2
+TOTAL mDPR,partly estimated,,567.0623,,28859.0324,915.8
+TOTAL hybrid,partly estimated,,567.333,,28882.2552,1207.0

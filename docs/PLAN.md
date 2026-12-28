@@ -17,7 +17,7 @@ methodology diagram. We do **one step at a time**. A step is finished only when 
 Deadline: the first one, Monday 28 December 2026, has passed. **New deadline: to confirm with the
 faculty.** The target days of the open steps are set after that.
 
-**Work order:** first the original plan from the proposal (Steps 8, 9, 10 are left), then the faculty
+**Work order:** first the original plan from the proposal (Steps 9 and 10 are left), then the faculty
 suggestions, including Step 11. Parts marked F3 to F6 inside Steps 7, 9 and 10 belong to the
 faculty phase and do not hold up the original plan. Steps keep their old numbers.
 
@@ -29,8 +29,8 @@ faculty phase and do not hold up the original plan. Steps keep their old numbers
 | 4 | mDPR search and quality score | 2, 5 | Wed 23 Dec | done |
 | 5 | Hybrid (RRF) search and quality score | 2, 5 | Tue 29 Dec | done |
 | 6 | Energy pilot with `perf` | 3, 4 | Tue 29 Dec | done |
-| 7 | Full energy runs | 3, 4 | Tue 29 Dec | done for BM25, mDPR, hybrid; results to push |
-| 8 | Build-stage energy (index, encoding sample, FAISS) | 3, 4 | To set | 1 or more |
+| 7 | Full energy runs | 3, 4 | Tue 29 Dec | done for BM25, mDPR, hybrid |
+| 8 | Build-stage energy (index, encoding sample, FAISS) | 3, 4 | Tue 29 Dec | done |
 | 9 | Analysis, tables, graphs | 6, 7 | To set | 1 or more |
 | 10 | Update the paper and finish the repo | all | To set | 1 or more |
 | 11 | Query router (ML models), faculty phase | new, F6 | After Step 10 | quality part done; energy runs to repeat |

@@ -4,8 +4,8 @@ Last updated: 29 December 2026. Specification: `paper/proposal_submitted.pdf`.
 
 ## Score board
 - Updates pushed so far: **16** commits on GitHub, all under `shimu-i`
-- Steps finished: **7 of 10** (Steps 1 to 7)
-- Steps left in the original plan: **3** (Steps 8 to 10). The faculty suggestions come after that
+- Steps finished: **8 of 10** (Steps 1 to 8)
+- Steps left in the original plan: **2** (Steps 9 and 10). The faculty suggestions come after that
 - Patch serials: see `PATCHES.md`
 
 Count your own pushes at any time:
@@ -32,7 +32,7 @@ GitHub counts a commit as yours only if its email is on your GitHub account.
 | 5 | Hybrid RRF | Done |
 | 6 | Energy pilot | Done |
 | 7 | Full energy runs | Done for BM25, mDPR and hybrid |
-| 8 | Build-stage energy | Not started |
+| 8 | Build-stage energy | Done |
 | 9 | Analysis | Not started |
 | 10 | Paper and repo | Not started |
 
@@ -69,6 +69,8 @@ The Kaggle run has not happened yet, so those files do not exist. History is not
 | Hybrid RRF (Step 5) | nDCG@10 0.6865, Recall@100 0.9942, MRR@10 0.6976 | `results/scores.csv` |
 | Net package energy per query (Step 7), mean of 10 runs | BM25 0.297 J, mDPR 2.150 J, hybrid 2.347 J | `results/perf/runs.csv`, tag `final` |
 | Latency per query (Step 7), mean of 10 runs | BM25 28 ms, mDPR 107 ms, hybrid 118 ms | same file |
+| Build energy (Step 8), mean of 5 runs | BM25 index 270.8 J, FAISS index 10.6 J, mDPR encoding 567 kJ (estimated from 5,000 passages) | `results/build_energy.csv` |
+| Index sizes (Step 8) | BM25 291 MB, mDPR 916 MB, hybrid 1,207 MB | same file |
 
 ## Notes by step
 (Claude adds a short note here after each step: times, sizes, problems.)

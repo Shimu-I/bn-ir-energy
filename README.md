@@ -44,7 +44,8 @@ bash scripts/evaluate.sh results/run_hybrid.txt
 - [x] Setup, model check, BM25 run
 - [x] Encode passages (Kaggle GPU), FAISS index
 - [x] mDPR run (nDCG@10 0.6860)
-- [ ] Hybrid-RRF run
-- [ ] perf pilot
-- [ ] Full energy runs
+- [x] Hybrid-RRF run (nDCG@10 0.6865)
+- [x] perf pilot
+- [x] Full energy runs (BM25 0.297 J, mDPR 2.150 J, hybrid 2.347 J per query)
+- [x] Build-stage energy (`bash scripts/08_run.sh`)
 - [ ] Analysis, update paper
