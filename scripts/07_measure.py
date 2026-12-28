@@ -3,7 +3,9 @@
 One process = one run:  load (not measured) -> warm-up pass (not measured)
 -> cool-down -> idle window -> measured window -> one row in results/perf/runs.csv
 
-Methods: idle | bm25 | mdpr | hybrid | router (the router picks one of the three for each query).  Queries are handled one at a time
+Methods: idle | bm25 | mdpr | hybrid | router (the router picks one of the three for each query) | router_nb.
+router = the first router (its 10 runs are not valid, see docs/REVIEW.md).  router_nb = Step 12: naive Bayes, and every
+query is routed by a model that never saw it (made by scripts/13_router_models.py).  Queries are handled one at a time
 (batch = 1) so we get the cost of an online query.
 
 Examples
@@ -15,7 +17,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 import perf_tools as pt
 
 ap = argparse.ArgumentParser()
-ap.add_argument("--method", required=True, choices=["idle", "bm25", "mdpr", "hybrid", "router"])
+ap.add_argument("--method", required=True, choices=["idle", "bm25", "mdpr", "hybrid", "router", "router_nb"])
 ap.add_argument("--split", default="train", choices=["train", "dev"],
                 help="train = pilot (proposal: training queries are for script and timing tests); dev = final runs")
 ap.add_argument("--nq", type=int, default=411, help="number of queries in one pass")
@@ -27,6 +29,7 @@ ap.add_argument("--tag", default="pilot")
 ap.add_argument("--events", default=",".join(pt.ENERGY_EVENTS),
                 help="first event = package, second (optional) = cores")
 ap.add_argument("--out", default="results/perf/runs.csv")
+ap.add_argument("--timing-dir", help="no energy: time every query 3 times, save it here with the peak memory, and stop")
 a = ap.parse_args()
 events = a.events.split(",")
 os.makedirs("results/perf", exist_ok=True)
@@ -67,10 +70,10 @@ if a.method != "idle":
     queries = [t["title"] for t in list(topics.values())[:a.nq]]
     print(f"{len(queries)} queries from {used}")
 
-    if a.method in ("bm25", "hybrid", "router"):
+    if a.method in ("bm25", "hybrid", "router", "router_nb"):
         from pyserini.search.lucene import LuceneSearcher
         bm = LuceneSearcher.from_prebuilt_index("miracl-v1.0-bn"); bm.set_language("bn")
-    if a.method in ("mdpr", "hybrid", "router"):
+    if a.method in ("mdpr", "hybrid", "router", "router_nb"):
         import faiss, numpy as np, torch
         from transformers import AutoModel, AutoTokenizer
         torch.set_grad_enabled(False)
@@ -112,7 +115,24 @@ if a.method != "idle":
             m = pack["methods"][int(pack["model"].predict([f])[0])]
             return chosen_by_router[m](q)
 
-    one = {"bm25": sparse, "mdpr": dense, "hybrid": hybrid, "router": route}[a.method]
+    if a.method == "router_nb":
+        # as above, all inside the measured window. Repetition r uses cross-validation repeat (r - 1) % 5 + 1.
+        import joblib
+        from router_features import IdfFeatures, live_features
+        pack = joblib.load("results/ml/router_nb_models.joblib")
+        part = pack["repeats"][(a.rep - 1) % len(pack["repeats"])]
+        idf, search_by, picked = IdfFeatures(), {"bm25": sparse, "mdpr": dense, "hybrid": hybrid}, {}
+        fold_of = {t["title"]: part["fold_of"][str(q)] for q, t in topics.items()} if used.endswith("dev") else {}
+
+        def route(q):
+            model, t = part["models"][fold_of.get(q, 0)]
+            p = model.predict_proba([live_features(q, idf)])[0]            # classes: bm25, mdpr, hybrid
+            best = int(p.argmax())
+            m = pack["methods"][best if p[best] - p[1] > t else 1]          # mDPR is the safe default
+            picked[q] = m
+            return search_by[m](q)
+
+    one = {"bm25": sparse, "mdpr": dense, "hybrid": hybrid, "router": route, "router_nb": route}[a.method]
 
     def passes_for(min_s):
         t0 = time.perf_counter(); n = 0; p = 0
@@ -126,6 +146,25 @@ if a.method != "idle":
     one(queries[0])
     for q in queries: one(q)                      # warm-up pass (not measured)
     print("warm-up done")
+    if a.method == "router_nb" and used.endswith("dev"):
+        want = {t["title"]: part["choice"][str(q)] for q, t in topics.items()}
+        wrong = [q for q in queries if picked[q] != want[q]]
+        if wrong:
+            sys.exit(f"STOP: {len(wrong)} live choices differ from results/ml/choices.csv")
+        print("live choices equal the cross-validated choices for all", len(queries), "queries")
+
+    if a.timing_dir:
+        time.sleep(a.cooldown)
+        ms = []
+        for _ in range(3):
+            for i, q in enumerate(queries):
+                t0 = time.perf_counter(); one(q); ms.append((i, 1000 * (time.perf_counter() - t0)))
+        peak = next(int(x.split()[1]) / 1024 for x in open("/proc/self/status") if x.startswith("VmHWM"))
+        os.makedirs(a.timing_dir, exist_ok=True)
+        with open(f"{a.timing_dir}/{a.method}.csv", "w", newline="") as f:
+            w = csv.writer(f); w.writerow(["query_no", "ms", "peak_memory_mib"])
+            w.writerows((i, round(t, 3), round(peak, 1)) for i, t in ms)
+        print(f"timing saved, peak memory {peak:.0f} MiB"); sys.exit(0)
 
 # ---------- cool-down, idle window, measured window ----------
 print(f"cool-down {a.cooldown:.0f} s ..."); time.sleep(a.cooldown)
