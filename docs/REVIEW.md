@@ -94,7 +94,7 @@ The faculty asked for six improvements (`docs/faculty_suggestions/SUGGESTIONS.md
 - **Fix:** all four methods are measured again in one session (`scripts/14_run.sh`). The old runs are kept and not mixed with the new ones.
 - Rules fixed before the repeat: 10 usable runs per method; a run with idle power above 2.0 W is kept in the file but not used, and is repeated; the long part starts only if the mDPR and router programs differ by 5% or less on the same queries.
 
-**Repeat done (29 Dec, 18:21 to 20:13): good.**
+**Repeat done (29 Dec, 18:21 to 20:15): good.**
 - 40 of 40 runs usable, none repeated. Idle power 1.53 to 1.61 W. Every row was recomputed from its raw `perf` files and matches.
 - Fairness test before the runs: mDPR and router programs 3.6% apart on the same 366 queries (limit 5%).
 - Net energy per query: BM25 0.291 J, mDPR 1.705 J, hybrid 2.286 J, router 1.716 J. mDPR is 21% lower than in the first runs, the hybrid 3% lower and BM25 2% lower.

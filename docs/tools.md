@@ -44,7 +44,7 @@ already had, so the log shows no size. Run `du -sh .venv ~/.cache` to see real d
 | Pyserini prebuilt index `miracl-v1.0-bn` | Downloaded by `scripts/01_bm25.py` on the first run | Ready BM25 index of the Bengali Wikipedia passages | BM25 pipeline | Not shown in the log. Check `du -sh ~/.cache/pyserini` |
 | MIRACL Bengali dev queries and judgments | Pyserini (`miracl-v1.0-bn-dev`) | 411 queries and their correct passages | The test set for all three pipelines | Small |
 | MIRACL Bengali passage corpus (`miracl-corpus-v1.0-bn/docs-0.jsonl.gz`) | Hugging Face `miracl/miracl-corpus`, downloaded by `scripts/03_encode_kaggle.py` and the Kaggle notebook | 297,265 Bengali Wikipedia passages (docid, title, text) | Text that mDPR encodes into vectors | 59.7 MB (one file) |
-| mDPR checkpoint `castorini/mdpr-tied-pft-msmarco-ft-miracl-bn` | Hugging Face (confirmed to exist) | Turns Bengali text into 768-number vectors | Dense and Hybrid pipelines | Not downloaded yet |
+| mDPR checkpoint `castorini/mdpr-tied-pft-msmarco-ft-miracl-bn` | Hugging Face (confirmed to exist) | Turns Bengali text into 768-number vectors | Dense and Hybrid pipelines | 711 MB |
 
 ## Notes
 - Do not commit `.venv/`, indexes or vectors to GitHub. `.gitignore` hides them.

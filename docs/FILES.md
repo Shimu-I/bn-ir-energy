@@ -22,9 +22,9 @@ The reasons and "done when" rules are in `PLAN.md`; the results in plain words a
 | 11 | Compares seven ML models as query routers | `scripts/11_ml_models.py` | `results/ml_equal_threads/`; before the energy correction: `results/ml/` | Done |
 | 12 | Energy of the chosen router (naive Bayes) | `scripts/14_run.sh` (first try: `scripts/13_run.sh`) | `results/router_energy.csv` | Done: the router saves no energy |
 | 13 | Extra evaluation measures | `scripts/12_extra_evaluation.py`; the timing part of `scripts/14_run.sh` | `results/extra/`; `results/latency_memory.csv` | Done |
-| 14 | Adds the results of Steps 11 to 13 to the paper | - | The paper | To do |
+| 14 | Adds the results of Steps 11 to 13 to the paper | Written in an online document | The faculty copy of the paper | Done, waiting for the author's check |
 | 15 | Final wording of the paper | - | The paper | To do |
-| 16 | Springer LaTeX version and final check | - | `paper/` | To do |
+| 16 | Springer LaTeX version and final check | Written from the same text as `research_paper_v3.docx` | `latex-zip/research_paper_latex_v3.zip` | LaTeX done (16 pages), final check after Step 15 |
 
 \* Big or easily remade files. They are only on the laptop, not on GitHub.
 
@@ -39,9 +39,12 @@ The reasons and "done when" rules are in `PLAN.md`; the results in plain words a
 | `results/perf/` | Energy readings; `raw/` holds the untouched `perf` files. Never delete them | Yes |
 | `results/ml_equal_threads/` | Results of the seven ML models with the corrected energy. Use these | Yes |
 | `results/ml/` | The same with the first energy runs, and the saved router models | Yes |
-| `results/extra/` | Results of the extra evaluation | Yes |
+| `results/extra/` | Results of the extra evaluation. Also `ten_samples.json`: the 10-sample example (not a result), made by `scripts/19_ten_samples.py` | Yes |
 | `results/figures/` | The quality and energy graph (PNG and PDF) | Yes |
-| `paper/` | The submitted proposal and LaTeX files | Yes |
+| `paper/` | The submitted proposal, the LaTeX table, and the full paper. Newest: `research_paper_v3.docx` (edit this one) and `research_paper_v3.pdf`, told as a story in simple words, with the same results as v2. Older versions, kept: `research_paper_v2`, `research_paper.docx` and `.pdf` | Proposal, table and diagrams: yes. The full paper: only on the laptop for now |
+| `latex-zip/` | The Springer LaTeX files. Newest: `research_paper_latex_v3.zip`, the full paper with the story text, ready for Overleaf; `research_paper_latex_v3/`, the same files unpacked; `research_paper_latex_v3.pdf`, the finished 16 pages. The same names without `_v3` are the older text. The long-named zip is the old proposal, kept unchanged | No, only on the laptop |
+| `paper/figures/` | Three methodology diagrams as PDF, PNG and SVG. `methodology_pipeline`: all steps with icons, Fig. 1 of the paper, made by `scripts/17_method_diagram_pipeline.py`. `methodology_simple`: visual, little text, made by `scripts/16_method_diagram_simple.py`. `methodology_architecture`: detailed, one A4 page, made by `scripts/15_method_diagram.py` | Yes |
+| `videos/` | Four narrated videos with subtitles (`.srt`). `research_presentation.mp4`: the whole research, from the problem to future work. `methodology_ten_samples.mp4`: the whole method with 10 questions. `methodology_architecture.mp4`: the first, detailed diagram. `methodology_pipeline.mp4`: the last diagram, Fig. 1 of the paper. Made by `scripts/18_method_videos.py` | No |
 | `data/` | Passage vectors from Kaggle and the passage text | No, too big |
 | `indexes/` | The mDPR vector index and its passage ids | No, too big |
 | `.venv/` | Installed Python packages | No |
@@ -115,7 +118,7 @@ The reasons and "done when" rules are in `PLAN.md`; the results in plain words a
 - `scripts/07_measure.py` now sets 6 threads for every method.
 - `scripts/14_run.sh`: start this one. It checks the charger, Wi-Fi and power mode, then calls `scripts/14_run_all.py`: 4 timing runs, a fairness test, then 40 energy runs (BM25, mDPR, hybrid and router, 10 each) in random order. A run with idle power above 2.0 W is repeated.
 - New readings go to `results/perf/equal_threads_runs.csv` and `results/perf/timing_equal_threads/`. The old files do not change.
-- Run on 29 Dec 2026, 18:21 to 20:13: 40 of 40 runs usable. `10_analyze.py`, `12_extra_evaluation.py` and `13_router_summary.py` now read these runs.
+- Run on 29 Dec 2026, 18:21 to 20:15: 40 of 40 runs usable. `10_analyze.py`, `12_extra_evaluation.py` and `13_router_summary.py` now read these runs.
 
 ### Step 13: extra evaluation
 - `scripts/12_extra_evaluation.py`: needs no new runs. It makes:
@@ -135,6 +138,11 @@ The reasons and "done when" rules are in `PLAN.md`; the results in plain words a
 
 | File | What it is for |
 |---|---|
+| `README.md` | **Start here**: what each document is for |
+| `DECISIONS.md` | Every engineering decision: what, why, how and where |
+| `TERMS.md` | The hard words of the paper in simple English |
+| `TEN_SAMPLES.md` | The whole method calculated with 10 real questions, for understanding only |
+| `SCRIPTS.md` | Every script: its step, what it does, how long it takes and its date |
 | `PLAN.md` | The steps and when each is done |
 | `PROGRESS.md` | Progress and push log |
 | `REVIEW.md` | Checks and problems found in each step |

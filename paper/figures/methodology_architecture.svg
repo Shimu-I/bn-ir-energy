@@ -1,0 +1,322 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="210mm" height="297mm" viewBox="0 0 1240 1754" font-family="Liberation Sans, Arial, Helvetica, sans-serif"><defs><marker id="a059669" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="10" refX="9.5" refY="5" orient="auto"><path d="M0 0.6 L10 5 L0 9.4 z" fill="#059669"/></marker><marker id="a0D9488" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="10" refX="9.5" refY="5" orient="auto"><path d="M0 0.6 L10 5 L0 9.4 z" fill="#0D9488"/></marker><marker id="a172554" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="10" refX="9.5" refY="5" orient="auto"><path d="M0 0.6 L10 5 L0 9.4 z" fill="#172554"/></marker><marker id="a4F46E5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="10" refX="9.5" refY="5" orient="auto"><path d="M0 0.6 L10 5 L0 9.4 z" fill="#4F46E5"/></marker><marker id="a7C3AED" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="10" refX="9.5" refY="5" orient="auto"><path d="M0 0.6 L10 5 L0 9.4 z" fill="#7C3AED"/></marker><marker id="aE76F51" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="10" refX="9.5" refY="5" orient="auto"><path d="M0 0.6 L10 5 L0 9.4 z" fill="#E76F51"/></marker></defs><rect width="1240" height="1754" fill="#FFFFFF"/><text x="620.0" y="36.0" font-size="20" fill="#172554" text-anchor="middle" font-weight="700" xml:space="preserve">Research Methodology and Experimental Architecture</text>
+<rect x="58.0" y="50.0" width="1124.0" height="155.0" rx="7" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.2"/>
+<circle cx="76" cy="66" r="10.5" fill="#172554"/>
+<text x="76.0" y="71.0" font-size="14" fill="#FFFFFF" text-anchor="middle" font-weight="700" xml:space="preserve">1</text>
+<text x="94.0" y="71.5" font-size="16" fill="#172554" text-anchor="start" font-weight="700" xml:space="preserve">DATASET AND EXPERIMENTAL FOUNDATION</text>
+<rect x="70.0" y="83.0" width="513.2" height="112.0" rx="5" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.3"/>
+<text x="80.0" y="102.0" font-size="15.5" fill="#2563EB" text-anchor="start" font-weight="700" xml:space="preserve">Bengali MIRACL dataset</text>
+<circle cx="83.0" cy="118.5" r="2" fill="#2563EB"/>
+<text x="91.0" y="123.5" font-size="15.5" fill="#1E293B" text-anchor="start" xml:space="preserve"><tspan font-weight="700">297,265</tspan> passages from <tspan font-weight="700">63,762</tspan> articles</text>
+<circle cx="83.0" cy="139.0" r="2" fill="#2563EB"/>
+<text x="91.0" y="144.0" font-size="15.5" fill="#1E293B" text-anchor="start" xml:space="preserve"><tspan font-weight="700">411</tspan> development queries: all final results</text>
+<circle cx="83.0" cy="159.5" r="2" fill="#2563EB"/>
+<text x="91.0" y="164.5" font-size="15.5" fill="#1E293B" text-anchor="start" xml:space="preserve"><tspan font-weight="700">4,206</tspan> relevance judgments</text>
+<circle cx="83.0" cy="180.0" r="2" fill="#2563EB"/>
+<text x="91.0" y="185.0" font-size="15.5" fill="#1E293B" text-anchor="start" xml:space="preserve"><tspan font-weight="700">1,631</tspan> training queries: script and timing tests only</text>
+<rect x="595.2" y="83.0" width="574.8" height="112.0" rx="5" fill="#EEF2F9" stroke="#172554" stroke-width="1.3"/>
+<text x="605.2" y="102.0" font-size="15.5" fill="#172554" text-anchor="start" font-weight="700" xml:space="preserve">Hardware and environment (one laptop)</text>
+<circle cx="608.2075471698113" cy="118.5" r="2" fill="#172554"/>
+<text x="616.2" y="123.5" font-size="15.5" fill="#1E293B" text-anchor="start" xml:space="preserve">AMD Ryzen 5 7430U, <tspan font-weight="700">16 GB</tspan> RAM, Ubuntu 24.04</text>
+<circle cx="608.2075471698113" cy="139.0" r="2" fill="#172554"/>
+<text x="616.2" y="144.0" font-size="15.5" fill="#1E293B" text-anchor="start" xml:space="preserve">Charger connected, Balanced power mode</text>
+<circle cx="608.2075471698113" cy="159.5" r="2" fill="#172554"/>
+<text x="616.2" y="164.5" font-size="15.5" fill="#1E293B" text-anchor="start" xml:space="preserve">Other applications closed, Wi-Fi on</text>
+<circle cx="608.2075471698113" cy="180.0" r="2" fill="#172554"/>
+<text x="616.2" y="185.0" font-size="15.5" fill="#1E293B" text-anchor="start" xml:space="preserve">Energy counter test (30 s): idle <tspan font-weight="700">47.35 J</tspan>, load <tspan font-weight="700">210.22 J</tspan></text>
+<rect x="58.0" y="231.0" width="1124.0" height="177.5" rx="7" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.2"/>
+<circle cx="76" cy="247.0" r="10.5" fill="#172554"/>
+<text x="76.0" y="252.0" font-size="14" fill="#FFFFFF" text-anchor="middle" font-weight="700" xml:space="preserve">2</text>
+<text x="94.0" y="252.5" font-size="16" fill="#172554" text-anchor="start" font-weight="700" xml:space="preserve">DATA PREPARATION AND INDEX CONSTRUCTION</text>
+<rect x="1025.4" y="237.0" width="146.6" height="20.0" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.2"/>
+<text x="1098.7" y="251.5" font-size="13" fill="#2563EB" text-anchor="middle" font-weight="700" xml:space="preserve">OFFLINE: done once</text>
+<rect x="70.0" y="264.0" width="1100.0" height="27.0" rx="4" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.2"/>
+<text x="620.0" y="282.9" font-size="15.5" fill="#1E293B" text-anchor="middle" xml:space="preserve">Shared passage preparation: dataset counts validated, original passage and query IDs preserved</text>
+<rect x="70.0" y="307.0" width="358.7" height="91.5" rx="5" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.3"/>
+<text x="80.0" y="326.0" font-size="15.5" fill="#0D9488" text-anchor="start" font-weight="700" xml:space="preserve">Sparse index: BM25</text>
+<circle cx="83.0" cy="342.5" r="2" fill="#0D9488"/>
+<text x="91.0" y="347.5" font-size="15.5" fill="#1E293B" text-anchor="start" xml:space="preserve">Bengali text analysis</text>
+<circle cx="83.0" cy="363.0" r="2" fill="#0D9488"/>
+<text x="91.0" y="368.0" font-size="15.5" fill="#1E293B" text-anchor="start" xml:space="preserve">Inverted index construction</text>
+<circle cx="83.0" cy="383.5" r="2" fill="#0D9488"/>
+<text x="91.0" y="388.5" font-size="15.5" fill="#1E293B" text-anchor="start" xml:space="preserve">Output: <tspan font-weight="700">BM25 index</tspan></text>
+<path d="M249.3 291.0 L249.3 306.0" fill="none" stroke="#172554" stroke-width="1.9" marker-end="url(#a172554)"/>
+<rect x="440.7" y="307.0" width="358.7" height="91.5" rx="5" fill="#EEF2FF" stroke="#4F46E5" stroke-width="1.3"/>
+<text x="450.7" y="326.0" font-size="15.5" fill="#4F46E5" text-anchor="start" font-weight="700" xml:space="preserve">Hybrid preparation</text>
+<circle cx="453.6666666666667" cy="342.5" r="2" fill="#4F46E5"/>
+<text x="461.7" y="347.5" font-size="15.5" fill="#1E293B" text-anchor="start" xml:space="preserve">Reuses the BM25 index</text>
+<circle cx="453.6666666666667" cy="363.0" r="2" fill="#4F46E5"/>
+<text x="461.7" y="368.0" font-size="15.5" fill="#1E293B" text-anchor="start" xml:space="preserve">Reuses the FAISS index</text>
+<circle cx="453.6666666666667" cy="383.5" r="2" fill="#4F46E5"/>
+<text x="461.7" y="388.5" font-size="15.5" fill="#1E293B" text-anchor="start" xml:space="preserve">No new index is built</text>
+<rect x="811.3" y="307.0" width="358.7" height="91.5" rx="5" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.3"/>
+<text x="821.3" y="326.0" font-size="15.5" fill="#7C3AED" text-anchor="start" font-weight="700" xml:space="preserve">Dense index: mDPR</text>
+<circle cx="824.3333333333334" cy="342.5" r="2" fill="#7C3AED"/>
+<text x="832.3" y="347.5" font-size="15.5" fill="#1E293B" text-anchor="start" xml:space="preserve">mDPR model fine-tuned on Bengali</text>
+<circle cx="824.3333333333334" cy="363.0" r="2" fill="#7C3AED"/>
+<text x="832.3" y="368.0" font-size="15.5" fill="#1E293B" text-anchor="start" xml:space="preserve"><tspan font-weight="700">768</tspan>-dimensional vectors, Kaggle GPU</text>
+<circle cx="824.3333333333334" cy="383.5" r="2" fill="#7C3AED"/>
+<text x="832.3" y="388.5" font-size="15.5" fill="#1E293B" text-anchor="start" xml:space="preserve">Output: <tspan font-weight="700">exact FAISS index</tspan></text>
+<path d="M990.7 291.0 L990.7 306.0" fill="none" stroke="#172554" stroke-width="1.9" marker-end="url(#a172554)"/>
+<path d="M428.7 355.0 L439.7 355.0" fill="none" stroke="#172554" stroke-width="1.9" marker-end="url(#a172554)"/>
+<path d="M811.3 355.0 L800.3 355.0" fill="none" stroke="#172554" stroke-width="1.9" marker-end="url(#a172554)"/>
+<path d="M620.0 205.0 L620.0 230.0" fill="none" stroke="#172554" stroke-width="1.9" marker-end="url(#a172554)"/>
+<rect x="58.0" y="434.5" width="1124.0" height="269.0" rx="7" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.2"/>
+<circle cx="76" cy="450.5" r="10.5" fill="#172554"/>
+<text x="76.0" y="455.5" font-size="14" fill="#FFFFFF" text-anchor="middle" font-weight="700" xml:space="preserve">3</text>
+<text x="94.0" y="456.0" font-size="16" fill="#172554" text-anchor="start" font-weight="700" xml:space="preserve">THREE PARALLEL RETRIEVAL ARCHITECTURES</text>
+<rect x="1024.0" y="440.5" width="148.0" height="20.0" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.2"/>
+<text x="1098.0" y="455.0" font-size="13" fill="#059669" text-anchor="middle" font-weight="700" xml:space="preserve">ONLINE: every query</text>
+<rect x="70.0" y="467.5" width="1100.0" height="27.0" rx="4" fill="#172554" stroke="#172554" stroke-width="1.2"/>
+<text x="620.0" y="486.4" font-size="15.5" fill="#FFFFFF" text-anchor="middle" font-weight="700" xml:space="preserve">Bengali query (one at a time)</text>
+<rect x="70.0" y="510.5" width="346.7" height="183.0" rx="5" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.3"/>
+<text x="80.0" y="529.5" font-size="15.5" fill="#0D9488" text-anchor="start" font-weight="700" xml:space="preserve">BM25 sparse retrieval</text>
+<rect x="82.0" y="536.5" width="322.7" height="27.0" rx="4" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.2"/>
+<text x="243.3" y="555.4" font-size="15.5" fill="#1E293B" text-anchor="middle" xml:space="preserve">Query term analysis</text>
+<rect x="82.0" y="576.5" width="322.7" height="27.0" rx="4" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.2"/>
+<text x="243.3" y="595.4" font-size="15.5" fill="#1E293B" text-anchor="middle" xml:space="preserve">Inverted index lookup</text>
+<path d="M243.3 563.5 L243.3 575.5" fill="none" stroke="#0D9488" stroke-width="1.9" marker-end="url(#a0D9488)"/>
+<rect x="82.0" y="616.5" width="322.7" height="27.0" rx="4" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.2"/>
+<text x="243.3" y="635.4" font-size="15.5" fill="#1E293B" text-anchor="middle" xml:space="preserve">BM25 scoring</text>
+<path d="M243.3 603.5 L243.3 615.5" fill="none" stroke="#0D9488" stroke-width="1.9" marker-end="url(#a0D9488)"/>
+<rect x="82.0" y="656.5" width="322.7" height="27.0" rx="4" fill="#0D9488" stroke="#0D9488" stroke-width="1.2"/>
+<text x="243.3" y="675.4" font-size="15.5" fill="#FFFFFF" text-anchor="middle" font-weight="700" xml:space="preserve">Ranked list: Top 1,000</text>
+<path d="M243.3 643.5 L243.3 655.5" fill="none" stroke="#0D9488" stroke-width="1.9" marker-end="url(#a0D9488)"/>
+<path d="M243.3 494.5 L243.3 509.5" fill="none" stroke="#172554" stroke-width="1.9" marker-end="url(#a172554)"/>
+<rect x="823.3" y="510.5" width="346.7" height="183.0" rx="5" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.3"/>
+<text x="833.3" y="529.5" font-size="15.5" fill="#7C3AED" text-anchor="start" font-weight="700" xml:space="preserve">mDPR dense retrieval</text>
+<rect x="835.3" y="536.5" width="322.7" height="27.0" rx="4" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.2"/>
+<text x="996.7" y="555.4" font-size="15.5" fill="#1E293B" text-anchor="middle" xml:space="preserve">Query encoder</text>
+<rect x="835.3" y="576.5" width="322.7" height="27.0" rx="4" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.2"/>
+<text x="996.7" y="595.4" font-size="15.5" fill="#1E293B" text-anchor="middle" xml:space="preserve">768-dimensional query vector</text>
+<path d="M996.7 563.5 L996.7 575.5" fill="none" stroke="#7C3AED" stroke-width="1.9" marker-end="url(#a7C3AED)"/>
+<rect x="835.3" y="616.5" width="322.7" height="27.0" rx="4" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.2"/>
+<text x="996.7" y="635.4" font-size="15.5" fill="#1E293B" text-anchor="middle" xml:space="preserve">FAISS similarity search</text>
+<path d="M996.7 603.5 L996.7 615.5" fill="none" stroke="#7C3AED" stroke-width="1.9" marker-end="url(#a7C3AED)"/>
+<rect x="835.3" y="656.5" width="322.7" height="27.0" rx="4" fill="#7C3AED" stroke="#7C3AED" stroke-width="1.2"/>
+<text x="996.7" y="675.4" font-size="15.5" fill="#FFFFFF" text-anchor="middle" font-weight="700" xml:space="preserve">Ranked list: Top 1,000</text>
+<path d="M996.7 643.5 L996.7 655.5" fill="none" stroke="#7C3AED" stroke-width="1.9" marker-end="url(#a7C3AED)"/>
+<path d="M996.7 494.5 L996.7 509.5" fill="none" stroke="#172554" stroke-width="1.9" marker-end="url(#a172554)"/>
+<rect x="446.7" y="510.5" width="346.7" height="183.0" rx="5" fill="#EEF2FF" stroke="#4F46E5" stroke-width="1.3"/>
+<text x="456.7" y="529.5" font-size="15.5" fill="#4F46E5" text-anchor="start" font-weight="700" xml:space="preserve">Hybrid retrieval</text>
+<path d="M620.0 494.5 L620.0 509.5" fill="none" stroke="#172554" stroke-width="1.9" marker-end="url(#a172554)"/>
+<rect x="458.7" y="536.5" width="322.7" height="27.0" rx="4" fill="#FFFFFF" stroke="#4F46E5" stroke-width="1.2"/>
+<text x="620.0" y="555.4" font-size="15.5" fill="#1E293B" text-anchor="middle" xml:space="preserve">Runs both searches in turn</text>
+<rect x="458.7" y="576.5" width="155.3" height="27.0" rx="4" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.2"/>
+<text x="536.3" y="595.4" font-size="15.5" fill="#1E293B" text-anchor="middle" xml:space="preserve">BM25 ranked list</text>
+<rect x="626.0" y="576.5" width="155.3" height="27.0" rx="4" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.2"/>
+<text x="703.7" y="595.4" font-size="15.5" fill="#1E293B" text-anchor="middle" xml:space="preserve">mDPR ranked list</text>
+<rect x="458.7" y="616.5" width="322.7" height="27.0" rx="4" fill="#FFFFFF" stroke="#4F46E5" stroke-width="1.2"/>
+<text x="620.0" y="635.4" font-size="15.5" fill="#1E293B" text-anchor="middle" xml:space="preserve">Reciprocal Rank Fusion (RRF), k = 60</text>
+<rect x="458.7" y="656.5" width="322.7" height="27.0" rx="4" fill="#4F46E5" stroke="#4F46E5" stroke-width="1.2"/>
+<text x="620.0" y="675.4" font-size="15.5" fill="#FFFFFF" text-anchor="middle" font-weight="700" xml:space="preserve">Fused list: Top 1,000</text>
+<path d="M536.3 563.5 L536.3 575.5" fill="none" stroke="#4F46E5" stroke-width="1.9" marker-end="url(#a4F46E5)"/>
+<path d="M536.3 603.5 L536.3 615.5" fill="none" stroke="#0D9488" stroke-width="1.9" marker-end="url(#a0D9488)"/>
+<path d="M703.7 563.5 L703.7 575.5" fill="none" stroke="#4F46E5" stroke-width="1.9" marker-end="url(#a4F46E5)"/>
+<path d="M703.7 603.5 L703.7 615.5" fill="none" stroke="#7C3AED" stroke-width="1.9" marker-end="url(#a7C3AED)"/>
+<path d="M620.0 643.5 L620.0 655.5" fill="none" stroke="#4F46E5" stroke-width="1.9" marker-end="url(#a4F46E5)"/>
+<path d="M404.7 670.0 L431.7 670.0 L431.7 590.0 L457.7 590.0" fill="none" stroke="#0D9488" stroke-width="1.9" marker-end="url(#a0D9488)"/>
+<path d="M835.3 670.0 L808.3 670.0 L808.3 590.0 L782.3 590.0" fill="none" stroke="#7C3AED" stroke-width="1.9" marker-end="url(#a7C3AED)"/>
+<path d="M249.3 408.5 L249.3 433.5" fill="none" stroke="#172554" stroke-width="1.9" marker-end="url(#a172554)"/>
+<path d="M990.7 408.5 L990.7 433.5" fill="none" stroke="#172554" stroke-width="1.9" marker-end="url(#a172554)"/>
+<rect x="58.0" y="729.5" width="1124.0" height="134.5" rx="7" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.2"/>
+<circle cx="76" cy="745.5" r="10.5" fill="#172554"/>
+<text x="76.0" y="750.5" font-size="14" fill="#FFFFFF" text-anchor="middle" font-weight="700" xml:space="preserve">4</text>
+<text x="94.0" y="751.0" font-size="16" fill="#172554" text-anchor="start" font-weight="700" xml:space="preserve">SYSTEM VALIDATION AND FAIR EXPERIMENTAL CONTROL</text>
+<rect x="70.0" y="762.5" width="289.2" height="91.5" rx="5" fill="#FEF4F1" stroke="#E76F51" stroke-width="1.3"/>
+<text x="80.0" y="781.5" font-size="15.5" fill="#C8553D" text-anchor="start" font-weight="700" xml:space="preserve">System validation</text>
+<circle cx="83.0" cy="798.0" r="2" fill="#C8553D"/>
+<text x="91.0" y="803.0" font-size="15.5" fill="#1E293B" text-anchor="start" xml:space="preserve">BM25 nDCG@10: ours <tspan font-weight="700">0.508</tspan></text>
+<text x="91.0" y="823.5" font-size="15.5" fill="#1E293B" text-anchor="start" xml:space="preserve">published <tspan font-weight="700">0.508</tspan></text>
+<circle cx="83.0" cy="839.0" r="2" fill="#C8553D"/>
+<text x="91.0" y="844.0" font-size="15.5" fill="#1E293B" text-anchor="start" xml:space="preserve">Rebuilt index: same results</text>
+<rect x="371.2" y="762.5" width="258.3" height="91.5" rx="5" fill="#FEF4F1" stroke="#E76F51" stroke-width="1.3"/>
+<text x="381.2" y="781.5" font-size="15.5" fill="#C8553D" text-anchor="start" font-weight="700" xml:space="preserve">Thread standardization</text>
+<circle cx="384.24271844660194" cy="798.0" r="2" fill="#C8553D"/>
+<text x="392.2" y="803.0" font-size="15.5" fill="#1E293B" text-anchor="start" xml:space="preserve">First session: mDPR <tspan font-weight="700">12</tspan>,</text>
+<text x="392.2" y="823.5" font-size="15.5" fill="#1E293B" text-anchor="start" xml:space="preserve">hybrid and router <tspan font-weight="700">6</tspan></text>
+<circle cx="384.24271844660194" cy="839.0" r="2" fill="#C8553D"/>
+<text x="392.2" y="844.0" font-size="15.5" fill="#1E293B" text-anchor="start" xml:space="preserve">Now <tspan font-weight="700">6</tspan> for all methods</text>
+<rect x="641.5" y="762.5" width="258.3" height="91.5" rx="5" fill="#FEF4F1" stroke="#E76F51" stroke-width="1.3"/>
+<text x="651.5" y="781.5" font-size="15.5" fill="#C8553D" text-anchor="start" font-weight="700" xml:space="preserve">Timing test before repeat</text>
+<circle cx="654.495145631068" cy="798.0" r="2" fill="#C8553D"/>
+<text x="662.5" y="803.0" font-size="15.5" fill="#1E293B" text-anchor="start" xml:space="preserve">mDPR and router programs</text>
+<circle cx="654.495145631068" cy="818.5" r="2" fill="#C8553D"/>
+<text x="662.5" y="823.5" font-size="15.5" fill="#1E293B" text-anchor="start" xml:space="preserve">Difference <tspan font-weight="700">3.6%</tspan></text>
+<circle cx="654.495145631068" cy="839.0" r="2" fill="#C8553D"/>
+<text x="662.5" y="844.0" font-size="15.5" fill="#1E293B" text-anchor="start" xml:space="preserve">Allowed: at most <tspan font-weight="700">5%</tspan></text>
+<rect x="911.7" y="762.5" width="258.3" height="91.5" rx="5" fill="#FEF4F1" stroke="#E76F51" stroke-width="1.3"/>
+<text x="921.7" y="781.5" font-size="15.5" fill="#C8553D" text-anchor="start" font-weight="700" xml:space="preserve">Final experiment</text>
+<circle cx="924.747572815534" cy="798.0" r="2" fill="#C8553D"/>
+<text x="932.7" y="803.0" font-size="15.5" fill="#1E293B" text-anchor="start" xml:space="preserve">All <tspan font-weight="700">40</tspan> runs repeated:</text>
+<text x="932.7" y="823.5" font-size="15.5" fill="#1E293B" text-anchor="start" xml:space="preserve">(3 methods + router) × 10</text>
+<circle cx="924.747572815534" cy="839.0" r="2" fill="#C8553D"/>
+<text x="932.7" y="844.0" font-size="15.5" fill="#1E293B" text-anchor="start" xml:space="preserve">Only these are reported</text>
+<path d="M629.5 808.2 L640.5 808.2" fill="none" stroke="#E76F51" stroke-width="1.9" marker-end="url(#aE76F51)"/>
+<path d="M899.7 808.2 L910.7 808.2" fill="none" stroke="#E76F51" stroke-width="1.9" marker-end="url(#aE76F51)"/>
+<path d="M620.0 703.5 L620.0 728.5" fill="none" stroke="#172554" stroke-width="1.9" marker-end="url(#a172554)" stroke-dasharray="6 4"/>
+<rect x="58.0" y="890.0" width="1124.0" height="214.0" rx="7" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.2"/>
+<circle cx="76" cy="906.0" r="10.5" fill="#172554"/>
+<text x="76.0" y="911.0" font-size="14" fill="#FFFFFF" text-anchor="middle" font-weight="700" xml:space="preserve">5</text>
+<text x="94.0" y="911.5" font-size="16" fill="#172554" text-anchor="start" font-weight="700" xml:space="preserve">ENERGY AND PERFORMANCE MEASUREMENT (Linux perf, processor package)</text>
+<rect x="70.0" y="923.0" width="260.5" height="171.0" rx="5" fill="#FFFBEB" stroke="#D97706" stroke-width="1.3"/>
+<text x="80.0" y="942.0" font-size="15.5" fill="#B45309" text-anchor="start" font-weight="700" xml:space="preserve">A. Indexing energy (offline)</text>
+<circle cx="83.0" cy="958.5" r="2" fill="#B45309"/>
+<text x="91.0" y="963.5" font-size="15.5" fill="#1E293B" text-anchor="start" xml:space="preserve">BM25 index build: <tspan font-weight="700">5</tspan> runs</text>
+<circle cx="83.0" cy="979.0" r="2" fill="#B45309"/>
+<text x="91.0" y="984.0" font-size="15.5" fill="#1E293B" text-anchor="start" xml:space="preserve">FAISS index build: <tspan font-weight="700">5</tspan> runs</text>
+<circle cx="83.0" cy="999.5" r="2" fill="#B45309"/>
+<text x="91.0" y="1004.5" font-size="15.5" fill="#1E293B" text-anchor="start" xml:space="preserve">Passage encoding: estimated</text>
+<text x="91.0" y="1025.0" font-size="15.5" fill="#1E293B" text-anchor="start" xml:space="preserve">from <tspan font-weight="700">5,000</tspan> random</text>
+<text x="91.0" y="1045.5" font-size="15.5" fill="#1E293B" text-anchor="start" xml:space="preserve">passages, <tspan font-weight="700">5</tspan> runs</text>
+<rect x="342.5" y="923.0" width="594.6" height="171.0" rx="5" fill="#FFFBEB" stroke="#D97706" stroke-width="1.3"/>
+<text x="352.5" y="942.0" font-size="15.5" fill="#B45309" text-anchor="start" font-weight="700" xml:space="preserve">B. Query-time energy (online)</text>
+<text x="352.5" y="963.5" font-size="15.5" fill="#1E293B" text-anchor="start" xml:space="preserve">1. Load model and indexes (not counted)</text>
+<text x="352.5" y="984.0" font-size="15.5" fill="#1E293B" text-anchor="start" xml:space="preserve">2. One warm-up pass (not counted)</text>
+<text x="352.5" y="1004.5" font-size="15.5" fill="#1E293B" text-anchor="start" xml:space="preserve">3. Cool-down: <tspan font-weight="700">60 s</tspan></text>
+<text x="352.5" y="1025.0" font-size="15.5" fill="#1E293B" text-anchor="start" xml:space="preserve">4. Read idle energy: <tspan font-weight="700">30 s</tspan></text>
+<text x="642.8" y="963.5" font-size="15.5" fill="#1E293B" text-anchor="start" xml:space="preserve">5. Run all <tspan font-weight="700">411</tspan> queries, one at a time</text>
+<text x="642.8" y="984.0" font-size="15.5" fill="#1E293B" text-anchor="start" xml:space="preserve">6. Whole passes, at least <tspan font-weight="700">30 s</tspan> per run</text>
+<text x="642.8" y="1004.5" font-size="15.5" fill="#1E293B" text-anchor="start" xml:space="preserve">7. Subtract idle energy</text>
+<text x="642.8" y="1025.0" font-size="15.5" fill="#1E293B" text-anchor="start" xml:space="preserve">8. Repeat <tspan font-weight="700">10</tspan> times, random order</text>
+<rect x="352.5" y="1034.0" width="574.6" height="25.0" rx="4" fill="#FFFFFF" stroke="#B45309" stroke-width="1.2"/>
+<text x="639.8" y="1051.9" font-size="15.5" fill="#1E293B" text-anchor="middle" xml:space="preserve">Net energy = measured energy − idle power × time</text>
+<rect x="352.5" y="1063.0" width="574.6" height="25.0" rx="4" fill="#FFFFFF" stroke="#B45309" stroke-width="1.2"/>
+<text x="639.8" y="1080.9" font-size="15.5" fill="#1E293B" text-anchor="middle" xml:space="preserve">Energy per query = net energy ÷ number of queries processed</text>
+<rect x="949.1" y="923.0" width="220.9" height="171.0" rx="5" fill="#FFFBEB" stroke="#D97706" stroke-width="1.3"/>
+<text x="959.1" y="942.0" font-size="15.5" fill="#B45309" text-anchor="start" font-weight="700" xml:space="preserve">C. Performance</text>
+<circle cx="962.1368421052632" cy="958.5" r="2" fill="#B45309"/>
+<text x="970.1" y="963.5" font-size="15.5" fill="#1E293B" text-anchor="start" xml:space="preserve">Latency per query</text>
+<circle cx="962.1368421052632" cy="979.0" r="2" fill="#B45309"/>
+<text x="970.1" y="984.0" font-size="15.5" fill="#1E293B" text-anchor="start" xml:space="preserve">Peak memory</text>
+<text x="970.1" y="1004.5" font-size="15.5" fill="#1E293B" text-anchor="start" xml:space="preserve"></text>
+<text x="970.1" y="1025.0" font-size="15.5" fill="#1E293B" text-anchor="start" xml:space="preserve"><tspan font-weight="700">Separate timing run</tspan>,</text>
+<text x="970.1" y="1045.5" font-size="15.5" fill="#1E293B" text-anchor="start" xml:space="preserve">not mixed with the</text>
+<text x="970.1" y="1066.0" font-size="15.5" fill="#1E293B" text-anchor="start" xml:space="preserve">energy runs</text>
+<path d="M620.0 864.0 L620.0 889.0" fill="none" stroke="#172554" stroke-width="1.9" marker-end="url(#a172554)" stroke-dasharray="6 4"/>
+<rect x="58.0" y="1130.0" width="1124.0" height="175.5" rx="7" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.2"/>
+<circle cx="76" cy="1146.0" r="10.5" fill="#172554"/>
+<text x="76.0" y="1151.0" font-size="14" fill="#FFFFFF" text-anchor="middle" font-weight="700" xml:space="preserve">6</text>
+<text x="94.0" y="1151.5" font-size="16" fill="#172554" text-anchor="start" font-weight="700" xml:space="preserve">RETRIEVAL QUALITY AND ENERGY–EFFECTIVENESS ANALYSIS</text>
+<rect x="70.0" y="1163.0" width="513.2" height="132.5" rx="5" fill="#ECFDF5" stroke="#059669" stroke-width="1.3"/>
+<text x="80.0" y="1182.0" font-size="15.5" fill="#059669" text-anchor="start" font-weight="700" xml:space="preserve">A. Retrieval effectiveness</text>
+<circle cx="83.0" cy="1198.5" r="2" fill="#059669"/>
+<text x="91.0" y="1203.5" font-size="15.5" fill="#1E293B" text-anchor="start" xml:space="preserve">Primary: <tspan font-weight="700">nDCG@10</tspan>, <tspan font-weight="700">Recall@100</tspan></text>
+<circle cx="83.0" cy="1219.0" r="2" fill="#059669"/>
+<text x="91.0" y="1224.0" font-size="15.5" fill="#1E293B" text-anchor="start" xml:space="preserve">Supporting: <tspan font-weight="700">MRR@10</tspan></text>
+<circle cx="83.0" cy="1239.5" r="2" fill="#059669"/>
+<text x="91.0" y="1244.5" font-size="15.5" fill="#1E293B" text-anchor="start" xml:space="preserve">Additional: MAP, Precision@10, Recall@10,</text>
+<text x="91.0" y="1265.0" font-size="15.5" fill="#1E293B" text-anchor="start" xml:space="preserve">Recall@1000, nDCG@100</text>
+<circle cx="83.0" cy="1280.5" r="2" fill="#059669"/>
+<text x="91.0" y="1285.5" font-size="15.5" fill="#1E293B" text-anchor="start" xml:space="preserve">RRF sensitivity: k from <tspan font-weight="700">10</tspan> to <tspan font-weight="700">200</tspan></text>
+<rect x="595.2" y="1163.0" width="574.8" height="132.5" rx="5" fill="#FFFBEB" stroke="#D97706" stroke-width="1.3"/>
+<text x="605.2" y="1182.0" font-size="15.5" fill="#B45309" text-anchor="start" font-weight="700" xml:space="preserve">B. Energy–effectiveness analysis</text>
+<circle cx="608.2075471698113" cy="1198.5" r="2" fill="#B45309"/>
+<text x="616.2" y="1203.5" font-size="15.5" fill="#1E293B" text-anchor="start" xml:space="preserve">Extra energy per quality gain; dominated methods</text>
+<circle cx="608.2075471698113" cy="1219.0" r="2" fill="#B45309"/>
+<text x="616.2" y="1224.0" font-size="15.5" fill="#1E293B" text-anchor="start" xml:space="preserve">Energy–Delay Product (EDP)</text>
+<circle cx="608.2075471698113" cy="1239.5" r="2" fill="#B45309"/>
+<text x="616.2" y="1244.5" font-size="15.5" fill="#1E293B" text-anchor="start" xml:space="preserve">Quality: <tspan font-weight="700">Wilcoxon</tspan> signed-rank test</text>
+<circle cx="608.2075471698113" cy="1260.0" r="2" fill="#B45309"/>
+<text x="616.2" y="1265.0" font-size="15.5" fill="#1E293B" text-anchor="start" xml:space="preserve">Energy and latency: <tspan font-weight="700">Mann–Whitney</tspan> test</text>
+<circle cx="608.2075471698113" cy="1280.5" r="2" fill="#B45309"/>
+<text x="616.2" y="1285.5" font-size="15.5" fill="#1E293B" text-anchor="start" xml:space="preserve"><tspan font-weight="700">Holm</tspan> correction for multiple comparisons</text>
+<path d="M583.2 1229.2 L594.2 1229.2" fill="none" stroke="#172554" stroke-width="1.9" marker-end="url(#a172554)" stroke-dasharray="6 4"/>
+<path d="M882.6 1104.0 L882.6 1162.0" fill="none" stroke="#172554" stroke-width="1.9" marker-end="url(#a172554)" stroke-dasharray="6 4"/>
+<path d="M58.0 569.0 L34.0 569.0 L34.0 1203.0 L69.0 1203.0" fill="none" stroke="#172554" stroke-width="1.9" marker-end="url(#a172554)"/>
+<text transform="translate(27 849.5) rotate(-90)" font-size="13.5" fill="#172554" text-anchor="middle">Ranked lists for quality evaluation</text>
+<rect x="58.0" y="1335.5" width="1124.0" height="216.5" rx="7" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.2"/>
+<circle cx="76" cy="1351.5" r="10.5" fill="#172554"/>
+<text x="76.0" y="1356.5" font-size="14" fill="#FFFFFF" text-anchor="middle" font-weight="700" xml:space="preserve">7</text>
+<text x="94.0" y="1357.0" font-size="16" fill="#172554" text-anchor="start" font-weight="700" xml:space="preserve">MACHINE-LEARNING QUERY ROUTER: extension, selects an existing method</text>
+<rect x="975.6" y="1341.5" width="196.4" height="20.0" rx="10" fill="#FFFFFF" stroke="#4F46E5" stroke-width="1.2"/>
+<text x="1073.8" y="1356.0" font-size="13" fill="#4F46E5" text-anchor="middle" font-weight="700" xml:space="preserve">Not a fourth retrieval method</text>
+<rect x="70.0" y="1368.5" width="283.7" height="82.8" rx="5" fill="#EEF2F9" stroke="#172554" stroke-width="1.3"/>
+<text x="80.0" y="1387.5" font-size="15.5" fill="#172554" text-anchor="start" font-weight="700" xml:space="preserve">A. Query features: 12</text>
+<circle cx="83.0" cy="1404.0" r="2" fill="#172554"/>
+<text x="91.0" y="1409.0" font-size="15.5" fill="#1E293B" text-anchor="start" xml:space="preserve"><tspan font-weight="700">7</tspan> from the query text</text>
+<circle cx="83.0" cy="1424.5" r="2" fill="#172554"/>
+<text x="91.0" y="1429.5" font-size="15.5" fill="#1E293B" text-anchor="start" xml:space="preserve"><tspan font-weight="700">5</tspan> from word rarity</text>
+<rect x="70.0" y="1459.2" width="283.7" height="82.8" rx="5" fill="#EEF2F9" stroke="#172554" stroke-width="1.3"/>
+<text x="80.0" y="1478.2" font-size="15.5" fill="#172554" text-anchor="start" font-weight="700" xml:space="preserve">B. Training labels</text>
+<circle cx="83.0" cy="1494.75" r="2" fill="#172554"/>
+<text x="91.0" y="1499.8" font-size="15.5" fill="#1E293B" text-anchor="start" xml:space="preserve">Best method for each query</text>
+<circle cx="83.0" cy="1515.25" r="2" fill="#172554"/>
+<text x="91.0" y="1520.2" font-size="15.5" fill="#1E293B" text-anchor="start" xml:space="preserve">Tie: lower-energy method</text>
+<rect x="365.7" y="1368.5" width="217.9" height="173.5" rx="5" fill="#EEF2F9" stroke="#172554" stroke-width="1.3"/>
+<text x="375.7" y="1387.5" font-size="15.5" fill="#172554" text-anchor="start" font-weight="700" xml:space="preserve">C. Seven classifiers</text>
+<circle cx="378.73333333333335" cy="1404.0" r="2" fill="#172554"/>
+<text x="386.7" y="1409.0" font-size="15.5" fill="#1E293B" text-anchor="start" xml:space="preserve">Naive Bayes</text>
+<circle cx="378.73333333333335" cy="1424.5" r="2" fill="#172554"/>
+<text x="386.7" y="1429.5" font-size="15.5" fill="#1E293B" text-anchor="start" xml:space="preserve">Logistic Regression</text>
+<circle cx="378.73333333333335" cy="1445.0" r="2" fill="#172554"/>
+<text x="386.7" y="1450.0" font-size="15.5" fill="#1E293B" text-anchor="start" xml:space="preserve">K-Nearest Neighbours</text>
+<circle cx="378.73333333333335" cy="1465.5" r="2" fill="#172554"/>
+<text x="386.7" y="1470.5" font-size="15.5" fill="#1E293B" text-anchor="start" xml:space="preserve">Support Vector Machine</text>
+<circle cx="378.73333333333335" cy="1486.0" r="2" fill="#172554"/>
+<text x="386.7" y="1491.0" font-size="15.5" fill="#1E293B" text-anchor="start" xml:space="preserve">Random Forest</text>
+<circle cx="378.73333333333335" cy="1506.5" r="2" fill="#172554"/>
+<text x="386.7" y="1511.5" font-size="15.5" fill="#1E293B" text-anchor="start" xml:space="preserve">Gradient Boosting</text>
+<circle cx="378.73333333333335" cy="1527.0" r="2" fill="#172554"/>
+<text x="386.7" y="1532.0" font-size="15.5" fill="#1E293B" text-anchor="start" xml:space="preserve">Neural Network</text>
+<rect x="595.6" y="1368.5" width="278.7" height="173.5" rx="5" fill="#EEF2F9" stroke="#172554" stroke-width="1.3"/>
+<text x="605.6" y="1387.5" font-size="15.5" fill="#172554" text-anchor="start" font-weight="700" xml:space="preserve">D. Router validation</text>
+<circle cx="608.6" cy="1404.0" r="2" fill="#172554"/>
+<text x="616.6" y="1409.0" font-size="15.5" fill="#1E293B" text-anchor="start" xml:space="preserve">Nested cross-validation:</text>
+<text x="616.6" y="1429.5" font-size="15.5" fill="#1E293B" text-anchor="start" xml:space="preserve"><tspan font-weight="700">5</tspan> folds × <tspan font-weight="700">5</tspan> repeats</text>
+<circle cx="608.6" cy="1445.0" r="2" fill="#172554"/>
+<text x="616.6" y="1450.0" font-size="15.5" fill="#1E293B" text-anchor="start" xml:space="preserve">nDCG@10 loss limit <tspan font-weight="700">0.02</tspan></text>
+<text x="616.6" y="1470.5" font-size="15.5" fill="#1E293B" text-anchor="start" xml:space="preserve">(95% interval, vs mDPR)</text>
+<circle cx="608.6" cy="1486.0" r="2" fill="#172554"/>
+<text x="616.6" y="1491.0" font-size="15.5" fill="#1E293B" text-anchor="start" xml:space="preserve">Must beat a random mix</text>
+<circle cx="608.6" cy="1506.5" r="2" fill="#172554"/>
+<text x="616.6" y="1511.5" font-size="15.5" fill="#1E293B" text-anchor="start" xml:space="preserve">Label shuffling to detect</text>
+<text x="616.6" y="1532.0" font-size="15.5" fill="#1E293B" text-anchor="start" xml:space="preserve">data leakage</text>
+<rect x="886.3" y="1368.5" width="283.7" height="173.5" rx="5" fill="#EEF2FF" stroke="#4F46E5" stroke-width="1.3"/>
+<text x="896.3" y="1387.5" font-size="15.5" fill="#4F46E5" text-anchor="start" font-weight="700" xml:space="preserve">E. Final router</text>
+<circle cx="899.2666666666667" cy="1404.0" r="2" fill="#4F46E5"/>
+<text x="907.3" y="1409.0" font-size="15.5" fill="#1E293B" text-anchor="start" xml:space="preserve"><tspan font-weight="700">Naive Bayes</tspan> selected</text>
+<circle cx="899.2666666666667" cy="1424.5" r="2" fill="#4F46E5"/>
+<text x="907.3" y="1429.5" font-size="15.5" fill="#1E293B" text-anchor="start" xml:space="preserve">Lowest estimated energy</text>
+<text x="907.3" y="1450.0" font-size="15.5" fill="#1E293B" text-anchor="start" xml:space="preserve">among accepted routers</text>
+<circle cx="899.2666666666667" cy="1465.5" r="2" fill="#4F46E5"/>
+<text x="907.3" y="1470.5" font-size="15.5" fill="#1E293B" text-anchor="start" xml:space="preserve">Real energy: <tspan font-weight="700">10</tspan> runs, same</text>
+<text x="907.3" y="1491.0" font-size="15.5" fill="#1E293B" text-anchor="start" xml:space="preserve">procedure as layer 5</text>
+<rect x="896.3" y="1506.0" width="263.7" height="27.0" rx="4" fill="#4F46E5" stroke="#4F46E5" stroke-width="1.2"/>
+<text x="1028.1" y="1524.9" font-size="15.5" fill="#FFFFFF" text-anchor="middle" font-weight="700" xml:space="preserve">BM25, mDPR or Hybrid</text>
+<path d="M583.6 1455.2 L594.6 1455.2" fill="none" stroke="#172554" stroke-width="1.9" marker-end="url(#a172554)"/>
+<path d="M874.3 1455.2 L885.3 1455.2" fill="none" stroke="#172554" stroke-width="1.9" marker-end="url(#a172554)"/>
+<path d="M353.7 1409.9 L364.7 1409.9" fill="none" stroke="#172554" stroke-width="1.9" marker-end="url(#a172554)"/>
+<path d="M353.7 1500.6 L364.7 1500.6" fill="none" stroke="#172554" stroke-width="1.9" marker-end="url(#a172554)"/>
+<path d="M211.9 1305.5 L211.9 1334.5" fill="none" stroke="#059669" stroke-width="1.9" marker-end="url(#a059669)" stroke-dasharray="6 4"/>
+<text x="223.9" y="1327.5" font-size="13.5" fill="#059669" text-anchor="start" font-weight="700" xml:space="preserve">Feedback: baseline results per query</text>
+<path d="M1160.0 1519.5 L1206.0 1519.5 L1206.0 481.0 L1171.0 481.0" fill="none" stroke="#4F46E5" stroke-width="2.2" marker-end="url(#a4F46E5)"/>
+<text transform="translate(1222 993.5) rotate(-90)" font-size="13.5" fill="#4F46E5" font-weight="700" text-anchor="middle">Routed query goes to the one selected method</text>
+<rect x="58.0" y="1578.0" width="1124.0" height="104.5" rx="7" fill="#172554" stroke="#059669" stroke-width="2.4"/>
+<text x="620.0" y="1601.0" font-size="16" fill="#FFFFFF" text-anchor="middle" font-weight="700" xml:space="preserve">COMPARATIVE FINDINGS AND RESEARCH QUESTIONS</text>
+<circle cx="83" cy="1622.5" r="2.3" fill="#6EE7B7"/>
+<text x="92.0" y="1627.5" font-size="15.5" fill="#FFFFFF" text-anchor="start" xml:space="preserve">BM25, mDPR, Hybrid and Query Router</text>
+<circle cx="83" cy="1643.0" r="2.3" fill="#6EE7B7"/>
+<text x="92.0" y="1648.0" font-size="15.5" fill="#FFFFFF" text-anchor="start" xml:space="preserve">Retrieval effectiveness</text>
+<circle cx="83" cy="1663.5" r="2.3" fill="#6EE7B7"/>
+<text x="92.0" y="1668.5" font-size="15.5" fill="#FFFFFF" text-anchor="start" xml:space="preserve">Energy consumption</text>
+<circle cx="504.9047619047619" cy="1622.5" r="2.3" fill="#6EE7B7"/>
+<text x="513.9" y="1627.5" font-size="15.5" fill="#FFFFFF" text-anchor="start" xml:space="preserve">Energy–effectiveness trade-offs</text>
+<circle cx="504.9047619047619" cy="1643.0" r="2.3" fill="#6EE7B7"/>
+<text x="513.9" y="1648.0" font-size="15.5" fill="#FFFFFF" text-anchor="start" xml:space="preserve">Statistical findings</text>
+<circle cx="504.9047619047619" cy="1663.5" r="2.3" fill="#6EE7B7"/>
+<text x="513.9" y="1668.5" font-size="15.5" fill="#FFFFFF" text-anchor="start" xml:space="preserve">Comparison with previous research</text>
+<circle cx="875.5714285714287" cy="1622.5" r="2.3" fill="#6EE7B7"/>
+<text x="884.6" y="1627.5" font-size="15.5" fill="#FFFFFF" text-anchor="start" xml:space="preserve">Research limitations</text>
+<circle cx="875.5714285714287" cy="1643.0" r="2.3" fill="#6EE7B7"/>
+<text x="884.6" y="1648.0" font-size="15.5" fill="#FFFFFF" text-anchor="start" xml:space="preserve"><tspan font-weight="700">Answers to RQ1–RQ5</tspan></text>
+<path d="M620.0 1552.0 L620.0 1577.0" fill="none" stroke="#172554" stroke-width="1.9" marker-end="url(#a172554)"/>
+<path d="M58.0 1281.5 L34.0 1281.5 L34.0 1630.2 L56.0 1630.2" fill="none" stroke="#172554" stroke-width="1.9" marker-end="url(#a172554)" stroke-dasharray="6 4"/>
+<text transform="translate(27 1441.75) rotate(-90)" font-size="13.5" fill="#172554" text-anchor="middle">Main comparison results</text>
+<path d="M208.0 1704.5 L252.0 1704.5" fill="none" stroke="#172554" stroke-width="1.9" marker-end="url(#a172554)"/>
+<text x="262.0" y="1709.5" font-size="14" fill="#1E293B" text-anchor="start" xml:space="preserve">Data flow</text>
+<path d="M378.0 1704.5 L422.0 1704.5" fill="none" stroke="#172554" stroke-width="1.9" marker-end="url(#a172554)" stroke-dasharray="6 4"/>
+<text x="432.0" y="1709.5" font-size="14" fill="#1E293B" text-anchor="start" xml:space="preserve">Measurement or analysis</text>
+<path d="M643.0 1704.5 L687.0 1704.5" fill="none" stroke="#059669" stroke-width="1.9" marker-end="url(#a059669)" stroke-dasharray="6 4"/>
+<text x="697.0" y="1709.5" font-size="14" fill="#1E293B" text-anchor="start" xml:space="preserve">Feedback to router training</text>
+<path d="M928.0 1704.5 L972.0 1704.5" fill="none" stroke="#4F46E5" stroke-width="2.2" marker-end="url(#a4F46E5)"/>
+<text x="982.0" y="1709.5" font-size="14" fill="#1E293B" text-anchor="start" xml:space="preserve">Routed query</text></svg>

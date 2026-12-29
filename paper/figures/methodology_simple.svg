@@ -1,0 +1,163 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1010" width="1000" height="1010" font-family="Liberation Sans, Arial, Helvetica, sans-serif"><defs><marker id="m059669" markerUnits="userSpaceOnUse" markerWidth="18" markerHeight="16" refX="13" refY="8" orient="auto"><path d="M0 0 L16 8 L0 16 z" fill="#059669"/></marker><marker id="m7C3AED" markerUnits="userSpaceOnUse" markerWidth="18" markerHeight="16" refX="13" refY="8" orient="auto"><path d="M0 0 L16 8 L0 16 z" fill="#7C3AED"/></marker><marker id="m4F46E5" markerUnits="userSpaceOnUse" markerWidth="18" markerHeight="16" refX="13" refY="8" orient="auto"><path d="M0 0 L16 8 L0 16 z" fill="#4F46E5"/></marker><marker id="m0D9488" markerUnits="userSpaceOnUse" markerWidth="18" markerHeight="16" refX="13" refY="8" orient="auto"><path d="M0 0 L16 8 L0 16 z" fill="#0D9488"/></marker><marker id="m172554" markerUnits="userSpaceOnUse" markerWidth="18" markerHeight="16" refX="13" refY="8" orient="auto"><path d="M0 0 L16 8 L0 16 z" fill="#172554"/></marker></defs><rect width="1000" height="1010" fill="#fff"/><rect x="250" y="24" width="500" height="112" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2.5"/>
+<circle cx="254" cy="28" r="15" fill="#172554" stroke="none" stroke-width="2"/>
+<text x="254" y="35" font-size="19" fill="#fff" text-anchor="middle" font-weight="700">1</text>
+<rect x="312" y="40" width="52" height="66" rx="5" fill="#fff" stroke="#2563EB" stroke-width="2.5"/>
+<rect x="301" y="48" width="52" height="66" rx="5" fill="#fff" stroke="#2563EB" stroke-width="2.5"/>
+<rect x="290" y="56" width="52" height="66" rx="5" fill="#fff" stroke="#2563EB" stroke-width="2.5"/>
+<line x1="299" y1="72" x2="333" y2="72" stroke="#2563EB" stroke-width="3" stroke-linecap="round"/>
+<line x1="299" y1="85" x2="322" y2="85" stroke="#2563EB" stroke-width="3" stroke-linecap="round"/>
+<line x1="299" y1="98" x2="333" y2="98" stroke="#2563EB" stroke-width="3" stroke-linecap="round"/>
+<line x1="299" y1="111" x2="322" y2="111" stroke="#2563EB" stroke-width="3" stroke-linecap="round"/>
+<text x="552" y="74" font-size="25" fill="#2563EB" text-anchor="middle" font-weight="700">Bengali MIRACL</text>
+<text x="552" y="106" font-size="20" fill="#334155" text-anchor="middle">297,265 passages · 411 queries</text>
+<rect x="8" y="176" width="984" height="254" rx="18" fill="#F8FAFC" stroke="#94A3B8" stroke-width="2.5"/>
+<rect x="24" y="192" width="296" height="222" rx="14" fill="#F0FDFA" stroke="#0D9488" stroke-width="2.5"/>
+<text x="172.0" y="368" font-size="25" fill="#0D9488" text-anchor="middle" font-weight="700">BM25</text>
+<text x="172.0" y="396" font-size="20" fill="#334155" text-anchor="middle">matches words</text>
+<rect x="352" y="192" width="296" height="222" rx="14" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2.5"/>
+<text x="500.0" y="368" font-size="25" fill="#4F46E5" text-anchor="middle" font-weight="700">Hybrid</text>
+<text x="500.0" y="396" font-size="20" fill="#334155" text-anchor="middle">joins both lists</text>
+<rect x="680" y="192" width="296" height="222" rx="14" fill="#F5F3FF" stroke="#7C3AED" stroke-width="2.5"/>
+<text x="828.0" y="368" font-size="25" fill="#7C3AED" text-anchor="middle" font-weight="700">mDPR</text>
+<text x="828.0" y="396" font-size="20" fill="#334155" text-anchor="middle">matches meaning</text>
+<circle cx="14" cy="182" r="15" fill="#172554" stroke="none" stroke-width="2"/>
+<text x="14" y="189" font-size="19" fill="#fff" text-anchor="middle" font-weight="700">2</text>
+<line x1="92" y1="232" x2="242" y2="232" stroke="#B6DAD5" stroke-width="9" stroke-linecap="round"/>
+<line x1="92" y1="232" x2="132" y2="232" stroke="#0D9488" stroke-width="9" stroke-linecap="round"/>
+<line x1="92" y1="260" x2="242" y2="260" stroke="#B6DAD5" stroke-width="9" stroke-linecap="round"/>
+<line x1="148" y1="260" x2="196" y2="260" stroke="#0D9488" stroke-width="9" stroke-linecap="round"/>
+<line x1="92" y1="288" x2="242" y2="288" stroke="#B6DAD5" stroke-width="9" stroke-linecap="round"/>
+<line x1="112" y1="288" x2="156" y2="288" stroke="#0D9488" stroke-width="9" stroke-linecap="round"/>
+<line x1="92" y1="316" x2="242" y2="316" stroke="#B6DAD5" stroke-width="9" stroke-linecap="round"/>
+<line x1="166" y1="316" x2="200" y2="316" stroke="#0D9488" stroke-width="9" stroke-linecap="round"/>
+<circle cx="204" cy="276" r="34" fill="rgba(255,255,255,.55)" stroke="#0D9488" stroke-width="6"/>
+<line x1="229" y1="301" x2="252" y2="324" stroke="#0D9488" stroke-width="10" stroke-linecap="round"/>
+<rect x="382" y="218" width="74.0" height="8" rx="4" fill="#0D9488" stroke="none" stroke-width="2"/>
+<rect x="382" y="233" width="61.419999999999995" height="8" rx="4" fill="#0D9488" stroke="none" stroke-width="2"/>
+<rect x="382" y="248" width="48.839999999999996" height="8" rx="4" fill="#0D9488" stroke="none" stroke-width="2"/>
+<rect x="382" y="284" width="74.0" height="8" rx="4" fill="#7C3AED" stroke="none" stroke-width="2"/>
+<rect x="382" y="299" width="61.419999999999995" height="8" rx="4" fill="#7C3AED" stroke="none" stroke-width="2"/>
+<rect x="382" y="314" width="48.839999999999996" height="8" rx="4" fill="#7C3AED" stroke="none" stroke-width="2"/>
+<path d="M468 238 L514 264" fill="none" stroke="#0D9488" stroke-width="4" stroke-linejoin="round" marker-end="url(#m0D9488)"/>
+<path d="M468 302 L514 280" fill="none" stroke="#7C3AED" stroke-width="4" stroke-linejoin="round" marker-end="url(#m7C3AED)"/>
+<rect x="530" y="232" width="88" height="10" rx="5" fill="#7C3AED" stroke="none" stroke-width="2"/>
+<rect x="530" y="249" width="77" height="10" rx="5" fill="#0D9488" stroke="none" stroke-width="2"/>
+<rect x="530" y="266" width="66" height="10" rx="5" fill="#7C3AED" stroke="none" stroke-width="2"/>
+<rect x="530" y="283" width="55" height="10" rx="5" fill="#0D9488" stroke="none" stroke-width="2"/>
+<rect x="530" y="300" width="44" height="10" rx="5" fill="#7C3AED" stroke="none" stroke-width="2"/>
+<line x1="728" y1="240" x2="786" y2="224" stroke="#CDBBF6" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="728" y1="240" x2="786" y2="256" stroke="#CDBBF6" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="728" y1="240" x2="786" y2="288" stroke="#CDBBF6" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="728" y1="240" x2="786" y2="320" stroke="#CDBBF6" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="728" y1="272" x2="786" y2="224" stroke="#CDBBF6" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="728" y1="272" x2="786" y2="256" stroke="#CDBBF6" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="728" y1="272" x2="786" y2="288" stroke="#CDBBF6" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="728" y1="272" x2="786" y2="320" stroke="#CDBBF6" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="728" y1="304" x2="786" y2="224" stroke="#CDBBF6" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="728" y1="304" x2="786" y2="256" stroke="#CDBBF6" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="728" y1="304" x2="786" y2="288" stroke="#CDBBF6" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="728" y1="304" x2="786" y2="320" stroke="#CDBBF6" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="786" y1="224" x2="844" y2="240" stroke="#CDBBF6" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="786" y1="224" x2="844" y2="272" stroke="#CDBBF6" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="786" y1="224" x2="844" y2="304" stroke="#CDBBF6" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="786" y1="256" x2="844" y2="240" stroke="#CDBBF6" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="786" y1="256" x2="844" y2="272" stroke="#CDBBF6" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="786" y1="256" x2="844" y2="304" stroke="#CDBBF6" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="786" y1="288" x2="844" y2="240" stroke="#CDBBF6" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="786" y1="288" x2="844" y2="272" stroke="#CDBBF6" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="786" y1="288" x2="844" y2="304" stroke="#CDBBF6" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="786" y1="320" x2="844" y2="240" stroke="#CDBBF6" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="786" y1="320" x2="844" y2="272" stroke="#CDBBF6" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="786" y1="320" x2="844" y2="304" stroke="#CDBBF6" stroke-width="1.8" stroke-linecap="round"/>
+<circle cx="728" cy="240" r="9" fill="#7C3AED" stroke="none" stroke-width="2"/>
+<circle cx="728" cy="272" r="9" fill="#7C3AED" stroke="none" stroke-width="2"/>
+<circle cx="728" cy="304" r="9" fill="#7C3AED" stroke="none" stroke-width="2"/>
+<circle cx="786" cy="224" r="9" fill="#7C3AED" stroke="none" stroke-width="2"/>
+<circle cx="786" cy="256" r="9" fill="#7C3AED" stroke="none" stroke-width="2"/>
+<circle cx="786" cy="288" r="9" fill="#7C3AED" stroke="none" stroke-width="2"/>
+<circle cx="786" cy="320" r="9" fill="#7C3AED" stroke="none" stroke-width="2"/>
+<circle cx="844" cy="240" r="9" fill="#7C3AED" stroke="none" stroke-width="2"/>
+<circle cx="844" cy="272" r="9" fill="#7C3AED" stroke="none" stroke-width="2"/>
+<circle cx="844" cy="304" r="9" fill="#7C3AED" stroke="none" stroke-width="2"/>
+<path d="M858 272 L888 272" fill="none" stroke="#7C3AED" stroke-width="4" stroke-linejoin="round" marker-end="url(#m7C3AED)"/>
+<rect x="902" y="224" width="24" height="19" fill="#7C3AED" fill-opacity="1" stroke="#fff"/>
+<rect x="902" y="243" width="24" height="19" fill="#7C3AED" fill-opacity="0.45" stroke="#fff"/>
+<rect x="902" y="262" width="24" height="19" fill="#7C3AED" fill-opacity="0.75" stroke="#fff"/>
+<rect x="902" y="281" width="24" height="19" fill="#7C3AED" fill-opacity="0.25" stroke="#fff"/>
+<rect x="902" y="300" width="24" height="19" fill="#7C3AED" fill-opacity="0.6" stroke="#fff"/>
+<path d="M330 136 L330 156 L172 156 L172 189" fill="none" stroke="#172554" stroke-width="4" stroke-linejoin="round" marker-end="url(#m172554)"/>
+<path d="M670 136 L670 156 L828 156 L828 189" fill="none" stroke="#172554" stroke-width="4" stroke-linejoin="round" marker-end="url(#m172554)"/>
+<path d="M320 272 L349 272" fill="none" stroke="#0D9488" stroke-width="4" stroke-linejoin="round" marker-end="url(#m0D9488)"/>
+<path d="M680 272 L651 272" fill="none" stroke="#7C3AED" stroke-width="4" stroke-linejoin="round" marker-end="url(#m7C3AED)"/>
+<rect x="24" y="466" width="624" height="112" rx="14" fill="#F1F5F9" stroke="#172554" stroke-width="2.5"/>
+<circle cx="28" cy="470" r="15" fill="#172554" stroke="none" stroke-width="2"/>
+<text x="28" y="477" font-size="19" fill="#fff" text-anchor="middle" font-weight="700">3</text>
+<rect x="74" y="490" width="84" height="54" rx="6" fill="#fff" stroke="#172554" stroke-width="4"/>
+<path d="M58 554 H174 L166 563 H66 Z" fill="#172554"/>
+<path d="M120 496 l-16 24 h12 l-5 18 l18 -25 h-12 z" fill="#D97706"/>
+<text x="404" y="516" font-size="25" fill="#172554" text-anchor="middle" font-weight="700">Same fair test for all</text>
+<text x="404" y="548" font-size="20" fill="#334155" text-anchor="middle">1 laptop · 6 threads · 10 runs each</text>
+<path d="M336 430 L336 463" fill="none" stroke="#172554" stroke-width="4" stroke-linejoin="round" marker-end="url(#m172554)"/>
+<rect x="24" y="630" width="300" height="150" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2.5"/>
+<circle cx="28" cy="634" r="15" fill="#172554" stroke="none" stroke-width="2"/>
+<text x="28" y="641" font-size="19" fill="#fff" text-anchor="middle" font-weight="700">4</text>
+<rect x="348" y="630" width="300" height="150" rx="14" fill="#FFFBEB" stroke="#D97706" stroke-width="2.5"/>
+<rect x="54" y="662" width="60" height="12" rx="6" fill="#059669" stroke="none" stroke-width="2"/>
+<path d="M124 668 l5 6 l10 -13" fill="none" stroke="#059669" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="54" y="686" width="52" height="12" rx="6" fill="#059669" stroke="none" stroke-width="2"/>
+<path d="M124 692 l5 6 l10 -13" fill="none" stroke="#059669" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="54" y="710" width="44" height="12" rx="6" fill="#A7D8C5" stroke="none" stroke-width="2"/>
+<rect x="54" y="734" width="36" height="12" rx="6" fill="#059669" stroke="none" stroke-width="2"/>
+<path d="M124 740 l5 6 l10 -13" fill="none" stroke="#059669" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="230" y="688" font-size="25" fill="#059669" text-anchor="middle" font-weight="700">Quality</text>
+<text x="230" y="720" font-size="20" fill="#334155" text-anchor="middle">nDCG@10</text>
+<text x="230" y="746" font-size="20" fill="#334155" text-anchor="middle">Recall@100</text>
+<path d="M376.0 718.0 A44 44 0 0 1 398.0 679.9" fill="none" stroke="#FDE68A" stroke-width="14"/>
+<path d="M398.0 679.9 A44 44 0 0 1 442.0 679.9" fill="none" stroke="#FBBF24" stroke-width="14"/>
+<path d="M442.0 679.9 A44 44 0 0 1 464.0 718.0" fill="none" stroke="#D97706" stroke-width="14"/>
+<line x1="420" y1="718" x2="444" y2="694" stroke="#172554" stroke-width="5" stroke-linecap="round"/>
+<circle cx="420" cy="718" r="7" fill="#172554" stroke="none" stroke-width="2"/>
+<text x="556" y="688" font-size="25" fill="#B45309" text-anchor="middle" font-weight="700">Energy</text>
+<text x="556" y="720" font-size="20" fill="#334155" text-anchor="middle">joules and</text>
+<text x="556" y="746" font-size="20" fill="#334155" text-anchor="middle">time per query</text>
+<path d="M174 578 L174 627" fill="none" stroke="#172554" stroke-width="4" stroke-linejoin="round" marker-end="url(#m172554)"/>
+<path d="M498 578 L498 627" fill="none" stroke="#172554" stroke-width="4" stroke-linejoin="round" marker-end="url(#m172554)"/>
+<rect x="24" y="832" width="624" height="150" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2.5"/>
+<circle cx="28" cy="836" r="15" fill="#172554" stroke="none" stroke-width="2"/>
+<text x="28" y="843" font-size="19" fill="#fff" text-anchor="middle" font-weight="700">5</text>
+<line x1="80" y1="856" x2="80" y2="950" stroke="#172554" stroke-width="4" stroke-linecap="round"/>
+<line x1="80" y1="950" x2="232" y2="950" stroke="#172554" stroke-width="4" stroke-linecap="round"/>
+<path d="M100 932 Q128 880 216 876" fill="none" stroke="#94A3B8" stroke-width="2.5" stroke-dasharray="6 6"/>
+<circle cx="100" cy="930" r="11" fill="#0D9488" stroke="none" stroke-width="2"/>
+<circle cx="160" cy="886" r="11" fill="#7C3AED" stroke="none" stroke-width="2"/>
+<circle cx="208" cy="876" r="11" fill="#4F46E5" stroke="none" stroke-width="2"/>
+<text x="156" y="971" font-size="17" fill="#334155" text-anchor="middle">energy</text>
+<text transform="translate(68 904) rotate(-90)" font-size="17" fill="#334155" text-anchor="middle">quality</text>
+<text x="444" y="896" font-size="25" fill="#2563EB" text-anchor="middle" font-weight="700">Trade-off</text>
+<text x="444" y="929" font-size="20" fill="#334155" text-anchor="middle">Is better quality worth the energy?</text>
+<path d="M174 780 L174 829" fill="none" stroke="#172554" stroke-width="4" stroke-linejoin="round" marker-end="url(#m172554)"/>
+<path d="M498 780 L498 829" fill="none" stroke="#172554" stroke-width="4" stroke-linejoin="round" marker-end="url(#m172554)"/>
+<rect x="700" y="488" width="276" height="494" rx="14" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2.5"/>
+<circle cx="704" cy="492" r="15" fill="#172554" stroke="none" stroke-width="2"/>
+<text x="704" y="499" font-size="19" fill="#fff" text-anchor="middle" font-weight="700">6</text>
+<text x="838" y="532" font-size="25" fill="#4F46E5" text-anchor="middle" font-weight="700">Query router</text>
+<rect x="786" y="556" width="104" height="42" rx="21" fill="#fff" stroke="#4F46E5" stroke-width="3"/>
+<text x="838" y="584" font-size="20" fill="#4F46E5" text-anchor="middle" font-weight="700">query ?</text>
+<path d="M838 598 L838 626" fill="none" stroke="#4F46E5" stroke-width="4" stroke-linejoin="round" marker-end="url(#m4F46E5)"/>
+<path d="M838 630 l52 40 l-52 40 l-52 -40 z" fill="#4F46E5"/>
+<text x="838" y="677" font-size="24" fill="#fff" text-anchor="middle" font-weight="700">ML</text>
+<path d="M800.2 686.28 L754 750" fill="none" stroke="#0D9488" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#m0D9488)"/>
+<circle cx="754" cy="770" r="15" fill="#0D9488" stroke="none" stroke-width="2"/>
+<text x="754" y="810" font-size="19" fill="#334155" text-anchor="middle">BM25</text>
+<path d="M838.0 714.0 L838 750" fill="none" stroke="#4F46E5" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#m4F46E5)"/>
+<circle cx="838" cy="770" r="15" fill="#4F46E5" stroke="none" stroke-width="2"/>
+<text x="838" y="810" font-size="19" fill="#334155" text-anchor="middle">Hybrid</text>
+<path d="M875.8 686.28 L922 750" fill="none" stroke="#7C3AED" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#m7C3AED)"/>
+<circle cx="922" cy="770" r="15" fill="#7C3AED" stroke="none" stroke-width="2"/>
+<text x="922" y="810" font-size="19" fill="#334155" text-anchor="middle">mDPR</text>
+<text x="838" y="868" font-size="20" fill="#334155" text-anchor="middle">7 models tested,</text>
+<text x="838" y="896" font-size="20" fill="#334155" text-anchor="middle">1 selected</text>
+<text x="838" y="940" font-size="20" fill="#4F46E5" text-anchor="middle" font-weight="700">Picks one method</text>
+<text x="838" y="966" font-size="20" fill="#4F46E5" text-anchor="middle" font-weight="700">for each query</text>
+<path d="M838 488 L838 434" fill="none" stroke="#4F46E5" stroke-width="4" stroke-linejoin="round" marker-end="url(#m4F46E5)"/>
+<path d="M648 907 L697 907" fill="none" stroke="#059669" stroke-width="4" stroke-linejoin="round" marker-end="url(#m059669)" stroke-dasharray="9 7"/></svg>
