@@ -13,3 +13,6 @@ results/run_*.txt
 *.zip
 # private notes, only on the laptop
 docs/faculty_suggestions/
+
+# latex zip of the research paper, only on the laptop
+latex-zip/
