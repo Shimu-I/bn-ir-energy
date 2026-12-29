@@ -20,7 +20,7 @@ The reasons and "done when" rules are in `PLAN.md`; the results in plain words a
 | 9 | Statistics, tables and graph | `scripts/10_analyze.py` | `results/summary.csv`, `results/tests.csv`, `results/figures/` | Done |
 | 10 | Paper draft and review | Written in an online document | `paper/related_work_table.tex` | In progress |
 | 11 | Compares seven ML models as query routers | `scripts/11_ml_models.py` | `results/ml/` | Done |
-| 12 | Energy of the chosen router (naive Bayes) | `scripts/13_run.sh` | `results/router_energy.csv` (not made yet) | Script ready, not run |
+| 12 | Energy of the chosen router (naive Bayes) | `scripts/13_run.sh` | `results/router_energy.csv` (not made yet) | Run done on 29 Dec 2026, results being checked |
 | 13 | Extra evaluation measures | `scripts/12_extra_evaluation.py`; the timing part of `scripts/13_run.sh` | `results/extra/`; `results/latency_memory.csv` (not made yet) | Partly done |
 | 14 | Adds the results of Steps 11 to 13 to the paper | - | The paper | To do |
 | 15 | Final wording of the paper | - | The paper | To do |
@@ -107,6 +107,7 @@ The reasons and "done when" rules are in `PLAN.md`; the results in plain words a
 - `scripts/13_run.sh`: start this one. It checks the charger and Wi-Fi, then calls `scripts/13_run_all.py`: 10 router runs and 10 mDPR runs in random order, then the timing runs of Step 13.
 - `scripts/13_router_summary.py`: run it afterwards. Makes `results/router_energy.csv` and `results/latency_memory.csv`.
 - New readings go to `results/perf/router_runs.csv` and `results/perf/timing/`, so the Step 7 file does not change.
+- Run on 29 Dec 2026: all 24 runs finished. **Router rep 1 is a bad run** (idle power 6.67 W, against about 1.7 W in the others) and must be repeated. The raw saving of about 18% is larger than routing alone should give, so do not use these numbers until the cause is found.
 
 ### Step 13: extra evaluation
 - `scripts/12_extra_evaluation.py`: needs no new runs. It makes:
