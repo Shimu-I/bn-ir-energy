@@ -29,11 +29,11 @@ faculty phase and do not hold up the original plan. Steps keep their old numbers
 | 4 | mDPR search and quality score | 2, 5 | Wed 23 Dec | done |
 | 5 | Hybrid (RRF) search and quality score | 2, 5 | Tue 29 Dec | done |
 | 6 | Energy pilot with `perf` | 3, 4 | Tue 29 Dec | done |
-| 7 | Full energy runs | 3, 4 | Tue 29 Dec | done for BM25, mDPR, hybrid |
+| 7 | Full energy runs | 3, 4 | Tue 29 Dec | done, repeated with equal threads |
 | 8 | Build-stage energy (index, encoding sample, FAISS) | 3, 4 | Tue 29 Dec | done |
 | 9 | Analysis, tables, graphs | 6, 7 | Tue 29 Dec | done |
 | 10 | Update the paper and finish the repo | all | To set | 1 or more |
-| 11 | Query router (ML models), faculty phase | new, F6 | After Step 10 | quality part done; energy runs to repeat |
+| 11 | Query router (ML models), faculty phase | new, F6 | After Step 10 | done: keeps quality, saves no energy |
 
 Updates pushed are counted as commits on GitHub (see `PROGRESS.md`). Each of Steps 3 to 11 adds at least one push when it is finished. Extra pushes for docs and scripts are fine.
 

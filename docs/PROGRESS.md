@@ -67,8 +67,9 @@ The Kaggle run has not happened yet, so those files do not exist. History is not
 | FAISS index (Step 3) | 297,265 x 768 vectors; `indexes/mdpr_flat.faiss` 871 MB (0.91 GB in decimal units), ids file 2.6 MB | laptop only, not on GitHub |
 | Kaggle encoding (Step 3) | 297,265 vectors in 816 s (13.6 min) on a Tesla T4, about 364 passages per second; all checks passed; zip 0.85 GB | `results/step3_encode_log.json` |
 | Hybrid RRF (Step 5) | nDCG@10 0.6865, Recall@100 0.9942, MRR@10 0.6976 | `results/scores.csv` |
-| Net package energy per query (Step 7), mean of 10 runs | BM25 0.297 J, mDPR 2.150 J, hybrid 2.347 J | `results/perf/runs.csv`, tag `final` |
-| Latency per query (Step 7), mean of 10 runs | BM25 28 ms, mDPR 107 ms, hybrid 118 ms | same file |
+| Net package energy per query (Steps 7 and 12, equal threads), mean of 10 runs | BM25 0.291 J, mDPR 1.705 J, hybrid 2.286 J, router 1.716 J | `results/perf/equal_threads_runs.csv` |
+| First energy runs, **replaced** (threads not equal) | BM25 0.297 J, mDPR 2.150 J, hybrid 2.347 J | `results/perf/runs.csv`, tag `final` |
+| Latency per query (equal threads), mean of 10 runs | BM25 27.9 ms, mDPR 83.4 ms, hybrid 114.6 ms, router 84.0 ms | `results/perf/equal_threads_runs.csv` |
 | Build energy (Step 8), mean of 5 runs | BM25 index 270.8 J, FAISS index 10.6 J, mDPR encoding 567 kJ (estimated from 5,000 passages) | `results/build_energy.csv` |
 | Index sizes (Step 8) | BM25 291 MB, mDPR 916 MB, hybrid 1,207 MB | same file |
 

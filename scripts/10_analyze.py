@@ -1,6 +1,6 @@
 """Step 9: statistics, trade-off and graph for BM25, mDPR and hybrid (Blocks 6 and 7 of the proposal).
 
-Reads   results/run_*.txt (quality per query, trec_eval), results/perf/runs.csv (tag "final"),
+Reads   results/run_*.txt (quality per query, trec_eval), results/perf/equal_threads_runs.csv,
         results/build_energy.csv
 Writes  results/per_query.csv   nDCG@10, Recall@100, MRR@10 of every query and method
         results/summary.csv     one row per method and measure: n, median, mean, SD, 95% CI
@@ -18,6 +18,7 @@ Rules
 
 Usage:  python scripts/10_analyze.py
 """
+import argparse
 import os
 import subprocess
 import sys
@@ -30,6 +31,9 @@ import numpy as np
 import pandas as pd
 from scipy import stats
 
+ap = argparse.ArgumentParser()
+ap.add_argument("--runs", default="results/perf/equal_threads_runs.csv"); ap.add_argument("--tag", default="equal_threads")
+a = ap.parse_args(); RUNS, TAG = a.runs, a.tag
 METHODS, NAMES = ["bm25", "mdpr", "hybrid"], {"bm25": "BM25", "mdpr": "mDPR", "hybrid": "Hybrid"}
 PAIRS = [("bm25", "mdpr"), ("bm25", "hybrid"), ("mdpr", "hybrid")]
 QUALITY = ["ndcg_at_10", "recall_at_100", "mrr_at_10"]
@@ -53,8 +57,8 @@ assert pq.shape == (411, 9) and not pq.isna().any().any(), pq.shape
 flat = pq.copy(); flat.columns = [f"{a}_{b}" for a, b in flat.columns]
 flat.sort_index(axis=1).to_csv("results/per_query.csv")
 
-runs = pd.read_csv("results/perf/runs.csv")
-runs = runs[(runs.tag == "final") & runs.method.isin(METHODS)]
+runs = pd.read_csv(RUNS)
+runs = runs[(runs.tag == TAG) & runs.method.isin(METHODS) & (runs.idle_power_w <= 2.0)]
 assert (runs.groupby("method").size() == 10).all() and (runs.split == "dev").all()
 data = {(x, m): pq[x][m].values for x in QUALITY for m in METHODS}
 for col, x in (("net_j_per_query", "energy_j_per_query"), ("latency_ms", "latency_ms")):

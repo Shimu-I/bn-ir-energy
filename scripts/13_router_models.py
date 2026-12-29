@@ -15,8 +15,9 @@ est, grid = ml.MODELS[NAME]
 
 pq = pd.read_csv("results/per_query.csv", dtype={"qid": str})
 N = pq[[f"ndcg_at_10_{m}" for m in ml.METHODS]].to_numpy(); y = N.argmax(1)
-s = pd.read_csv("results/summary.csv"); s = s[s.measure == "energy_j_per_query"].set_index("method")["mean"]
-J = np.array([s["BM25"], s["mDPR"], s["Hybrid"]])
+# The measured router was tuned with the first energy runs (tag "final"), so they are used here and not the corrected ones.
+s = pd.read_csv("results/perf/runs.csv"); s = s[s.tag == "final"].groupby("method").net_j_per_query.mean()
+J = np.array([s[m] for m in ml.METHODS])
 X = ml.make_features(list(pq.qid)).to_numpy(float)
 saved = pd.read_csv("results/ml/choices.csv", dtype={"qid": str})
 

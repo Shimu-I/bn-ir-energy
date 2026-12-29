@@ -45,6 +45,7 @@ Not included: a single decision tree (the forest covers it), and large neural mo
 1. **As a classifier:** accuracy, balanced accuracy and macro F1, against always choosing the most common label.
 2. **As a search system:** nDCG@10, Recall@100, MRR@10 and energy per query. The energy is **estimated** from the measured
    mean of each method (0.297, 2.150 and 2.347 J), without the router's own cost.
+   (Later correction: the equal-thread runs gave 0.291, 1.705 and 2.286 J. The test was repeated with them; see below.)
 3. **Against fair references:** always BM25, always mDPR, always hybrid, the perfect choice, and a **random mix with the same
    shares**. Beating the random mix shows that the model learned something.
 4. **Statistics:** paired bootstrap over queries (10,000 samples) for 95% confidence intervals; Wilcoxon signed-rank with
@@ -59,3 +60,10 @@ Not included: a single decision tree (the forest covers it), and large neural mo
   Results for -0.01 and -0.03 are also reported.
 - Among acceptable routers, the one with the lowest estimated energy is chosen.
 - If none is acceptable, or none beats its random mix, we report that routing did not work.
+
+## Added after the runs (29 December 2026, evening)
+- The first energy runs did not use the same thread count for every method (`REVIEW.md`, Step 7). The same script was run again
+  with the corrected energy: `results/ml_equal_threads/`. The rule, features and folds did not change.
+- Naive Bayes is still chosen, with an estimated saving of 4.4%. The neural network has almost the same estimate, but it does not beat its random mix.
+- **Measured result:** the naive Bayes router uses 1.716 J per query, always mDPR uses 1.705 J (p = 0.43). The estimated saving was not
+  found in the measurement. The measured router is the one tuned before the correction; 99.7% of its choices are the same.

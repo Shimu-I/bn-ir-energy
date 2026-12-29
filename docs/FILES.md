@@ -15,13 +15,13 @@ The reasons and "done when" rules are in `PLAN.md`; the results in plain words a
 | 4 | mDPR search and scores | `scripts/05_mdpr_search.py`, `scripts/evaluate.sh` | `results/run_mdpr.txt` *, `results/scores.csv` | Done |
 | 5 | Hybrid search (RRF) and scores | `scripts/06_hybrid_rrf.py`, `scripts/evaluate.sh` | `results/run_hybrid.txt` *, `results/scores.csv` | Done |
 | 6 | Energy check and pilot | `scripts/07_perf_check.sh`, `scripts/07_pilot.sh` | `results/perf/runs.csv` (tag `pilot`) | Done |
-| 7 | Energy of BM25, mDPR and hybrid, 10 runs each | `scripts/07_run_all.py` | `results/perf/runs.csv` (tag `final`) | Done |
+| 7 | Energy of BM25, mDPR and hybrid, 10 runs each | `scripts/07_run_all.py`; repeat: `scripts/14_run.sh` | `results/perf/equal_threads_runs.csv`; first runs, replaced: `results/perf/runs.csv` (tag `final`) | Done, repeated with equal threads |
 | 8 | Energy of building the indexes | `scripts/08_run.sh` | `results/build_energy.csv` | Done |
-| 9 | Statistics, tables and graph | `scripts/10_analyze.py` | `results/summary.csv`, `results/tests.csv`, `results/figures/` | Done |
+| 9 | Statistics, tables and graph | `scripts/10_analyze.py` | `results/summary.csv`, `results/tests.csv`, `results/figures/` | Done, with the equal-thread runs |
 | 10 | Paper draft and review | Written in an online document | `paper/related_work_table.tex` | In progress |
-| 11 | Compares seven ML models as query routers | `scripts/11_ml_models.py` | `results/ml/` | Done |
-| 12 | Energy of the chosen router (naive Bayes) | `scripts/13_run.sh` | `results/router_energy.csv` (not made yet) | Run done on 29 Dec 2026, results being checked |
-| 13 | Extra evaluation measures | `scripts/12_extra_evaluation.py`; the timing part of `scripts/13_run.sh` | `results/extra/`; `results/latency_memory.csv` (not made yet) | Partly done |
+| 11 | Compares seven ML models as query routers | `scripts/11_ml_models.py` | `results/ml_equal_threads/`; before the energy correction: `results/ml/` | Done |
+| 12 | Energy of the chosen router (naive Bayes) | `scripts/14_run.sh` (first try: `scripts/13_run.sh`) | `results/router_energy.csv` | Done: the router saves no energy |
+| 13 | Extra evaluation measures | `scripts/12_extra_evaluation.py`; the timing part of `scripts/14_run.sh` | `results/extra/`; `results/latency_memory.csv` | Done |
 | 14 | Adds the results of Steps 11 to 13 to the paper | - | The paper | To do |
 | 15 | Final wording of the paper | - | The paper | To do |
 | 16 | Springer LaTeX version and final check | - | `paper/` | To do |
@@ -37,7 +37,8 @@ The reasons and "done when" rules are in `PLAN.md`; the results in plain words a
 | `docs/` | Plans, protocols, notes and results in words | Yes, except private notes |
 | `results/` | Score, energy and test files | Yes, except the `run_*.txt` files |
 | `results/perf/` | Energy readings; `raw/` holds the untouched `perf` files. Never delete them | Yes |
-| `results/ml/` | Results of the seven ML models | Yes |
+| `results/ml_equal_threads/` | Results of the seven ML models with the corrected energy. Use these | Yes |
+| `results/ml/` | The same with the first energy runs, and the saved router models | Yes |
 | `results/extra/` | Results of the extra evaluation | Yes |
 | `results/figures/` | The quality and energy graph (PNG and PDF) | Yes |
 | `paper/` | The submitted proposal and LaTeX files | Yes |
@@ -100,28 +101,35 @@ The reasons and "done when" rules are in `PLAN.md`; the results in plain words a
   - `results/ml/summary.csv`: the main result, one line per model.
   - `results/ml/choices.csv`: the choice of every model for every query.
   - `results/ml/checks.csv`: the tests with text features only and with shuffled labels.
+- `results/ml_equal_threads/`: the same files, made with `--out results/ml_equal_threads` after the energy was corrected.
 - `scripts/09_router.py`: the first, smaller test with three models. Kept as history, with `results/router_summary.csv`, `results/router_cv.csv` and `results/router_model.joblib`.
 
 ### Step 12: energy of the router
 - `scripts/13_router_models.py`: saves the naive Bayes models as `results/ml/router_nb_models.joblib`, so that each query is routed by a model that never saw it. Already run.
-- `scripts/13_run.sh`: start this one. It checks the charger and Wi-Fi, then calls `scripts/13_run_all.py`: 10 router runs and 10 mDPR runs in random order, then the timing runs of Step 13.
-- `scripts/13_router_summary.py`: run it afterwards. Makes `results/router_energy.csv` and `results/latency_memory.csv`.
-- New readings go to `results/perf/router_runs.csv` and `results/perf/timing/`, so the Step 7 file does not change.
-- Run on 29 Dec 2026: all 24 runs finished. **Router rep 1 is a bad run** (idle power 6.67 W, against about 1.7 W in the others) and must be repeated. The raw saving of about 18% is larger than routing alone should give, so do not use these numbers until the cause is found.
+- `scripts/13_run.sh`: the first try, kept as history. Do not run it again. It checks the charger and Wi-Fi, then calls `scripts/13_run_all.py`: 10 router runs and 10 mDPR runs in random order, then the timing runs of Step 13.
+- `scripts/13_router_summary.py`: run it after the repeat (below). Makes `results/router_energy.csv` and `results/latency_memory.csv`.
+- Readings of the first try: `results/perf/router_runs.csv` and `results/perf/timing/`. They are kept but **not used**.
+- Run on 29 Dec 2026: all 24 runs finished. The saving of about 18% is **not valid**: the vector search used 12 threads in the mDPR runs but 6 in the router runs. Router rep 1 also had a too high idle power (6.67 W, against about 1.7 W in the others). Details in `docs/REVIEW.md`.
+
+### Repeat of the energy runs with equal threads (Steps 7 and 12)
+- `scripts/07_measure.py` now sets 6 threads for every method.
+- `scripts/14_run.sh`: start this one. It checks the charger, Wi-Fi and power mode, then calls `scripts/14_run_all.py`: 4 timing runs, a fairness test, then 40 energy runs (BM25, mDPR, hybrid and router, 10 each) in random order. A run with idle power above 2.0 W is repeated.
+- New readings go to `results/perf/equal_threads_runs.csv` and `results/perf/timing_equal_threads/`. The old files do not change.
+- Run on 29 Dec 2026, 18:21 to 20:13: 40 of 40 runs usable. `10_analyze.py`, `12_extra_evaluation.py` and `13_router_summary.py` now read these runs.
 
 ### Step 13: extra evaluation
 - `scripts/12_extra_evaluation.py`: needs no new runs. It makes:
   - `results/extra/quality.csv` and `results/extra/tests.csv`: MAP, Precision@10, Recall@10, Recall@1000 and nDCG@100.
   - `results/extra/rrf_k.csv`: the hybrid with other RRF settings.
   - `results/extra/energy_delay.csv`: energy multiplied by time.
-- Slow-query latency and peak memory are measured in the Step 12 session.
+- `results/latency_memory.csv`: slow-query latency and peak memory, from the timing runs in `results/perf/timing_equal_threads/`.
 
 ## 4. Who can run what
 
 | Kind of program | Close other apps? | Password? |
 |---|---|---|
 | Scores, statistics and ML models (`01`, `05`, `06`, `09` to `12`, `13_router_models.py`, `13_router_summary.py`) | No | No |
-| Energy runs (`07_run_all.py`, `08_run.sh`, `13_run.sh`) | Yes: only the Ubuntu terminal open, charger in, Wi-Fi on, Balanced power mode | Yes |
+| Energy runs (`14_run.sh`; before it `07_run_all.py`, `08_run.sh`, `13_run.sh`) | Yes: only the Ubuntu terminal open, charger in, Wi-Fi on, Balanced power mode | Yes |
 
 ## 5. Other documents in `docs/`
 

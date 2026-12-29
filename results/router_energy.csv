@@ -1,0 +1,9 @@
+method,measure,runs,mean,sd,ci95_low,ci95_high,p_vs_mdpr
+mdpr,net_j_per_query,10,1.70526,0.00707,1.70021,1.71032,
+mdpr,latency_ms,10,83.4154,0.39762,83.13096,83.69984,
+mdpr,avg_power_w,10,21.99596,0.00932,21.98929,22.00263,
+mdpr,idle_power_w,10,1.55281,0.02573,1.5344,1.57122,
+router_nb,net_j_per_query,10,1.71574,0.02028,1.70123,1.73025,0.42736
+router_nb,latency_ms,10,83.9706,1.06772,83.2068,84.7344,0.38467
+router_nb,avg_power_w,10,21.99127,0.01548,21.9802,22.00234,
+router_nb,idle_power_w,10,1.55838,0.01357,1.54867,1.56809,

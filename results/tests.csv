@@ -8,9 +8,9 @@ recall_at_100,mDPR,Hybrid,0.0465,0.0295,0.0634,36,375,0,Wilcoxon signed-rank,1.4
 mrr_at_10,BM25,mDPR,0.1719,0.1224,0.2213,186,142,83,Wilcoxon signed-rank,1.39e-10,2.78e-10,True
 mrr_at_10,BM25,Hybrid,0.1614,0.1281,0.1946,194,179,38,Wilcoxon signed-rank,2.68e-18,8.03e-18,True
 mrr_at_10,mDPR,Hybrid,-0.0105,-0.0481,0.0271,100,213,98,Wilcoxon signed-rank,0.608,0.608,False
-energy_j_per_query,BM25,mDPR,1.8527,,,,,,Mann-Whitney,1.08e-05,3.25e-05,True
-energy_j_per_query,BM25,Hybrid,2.0497,,,,,,Mann-Whitney,1.08e-05,3.25e-05,True
-energy_j_per_query,mDPR,Hybrid,0.197,,,,,,Mann-Whitney,1.08e-05,3.25e-05,True
-latency_ms,BM25,mDPR,79.1532,,,,,,Mann-Whitney,1.08e-05,3.25e-05,True
-latency_ms,BM25,Hybrid,90.4931,,,,,,Mann-Whitney,1.08e-05,3.25e-05,True
-latency_ms,mDPR,Hybrid,11.3399,,,,,,Mann-Whitney,1.08e-05,3.25e-05,True
+energy_j_per_query,BM25,mDPR,1.4147,,,,,,Mann-Whitney,1.08e-05,3.25e-05,True
+energy_j_per_query,BM25,Hybrid,1.9953,,,,,,Mann-Whitney,1.08e-05,3.25e-05,True
+energy_j_per_query,mDPR,Hybrid,0.5806,,,,,,Mann-Whitney,1.08e-05,3.25e-05,True
+latency_ms,BM25,mDPR,55.4984,,,,,,Mann-Whitney,1.08e-05,3.25e-05,True
+latency_ms,BM25,Hybrid,86.6716,,,,,,Mann-Whitney,1.08e-05,3.25e-05,True
+latency_ms,mDPR,Hybrid,31.1732,,,,,,Mann-Whitney,1.08e-05,3.25e-05,True

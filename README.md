@@ -46,7 +46,8 @@ bash scripts/evaluate.sh results/run_hybrid.txt
 - [x] mDPR run (nDCG@10 0.6860)
 - [x] Hybrid-RRF run (nDCG@10 0.6865)
 - [x] perf pilot
-- [x] Full energy runs (BM25 0.297 J, mDPR 2.150 J, hybrid 2.347 J per query)
+- [x] Full energy runs with equal threads (BM25 0.291 J, mDPR 1.705 J, hybrid 2.286 J per query)
+- [x] Energy of the query router (1.716 J per query: no saving against mDPR)
 - [x] Build-stage energy (`bash scripts/08_run.sh`)
 - [x] Analysis (`python scripts/10_analyze.py`, results in `docs/results.md`)
 - [ ] Update paper

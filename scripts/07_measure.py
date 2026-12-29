@@ -32,6 +32,7 @@ ap.add_argument("--out", default="results/perf/runs.csv")
 ap.add_argument("--timing-dir", help="no energy: time every query 3 times, save it here with the peak memory, and stop")
 a = ap.parse_args()
 events = a.events.split(",")
+THREADS = 6                                       # one per real core of the Ryzen 5 7430U
 os.makedirs("results/perf", exist_ok=True)
 stamp = datetime.datetime.now().strftime("%Y%m%d_%H%M%S")
 rawdir = "results/perf/raw"; os.makedirs(rawdir, exist_ok=True)
@@ -74,13 +75,20 @@ if a.method != "idle":
         from pyserini.search.lucene import LuceneSearcher
         bm = LuceneSearcher.from_prebuilt_index("miracl-v1.0-bn"); bm.set_language("bn")
     if a.method in ("mdpr", "hybrid", "router", "router_nb"):
+        # Same library order and thread count for every method. Before 29 Dec 2026 (evening) this was not fixed: FAISS got
+        # 12 threads in the mdpr runs but 6 in the hybrid and router runs, so they could not be compared fairly.
+        from pyserini.search.lucene import LuceneSearcher  # noqa: F401  (must come before faiss, also for mdpr)
         import faiss, numpy as np, torch
+        faiss.omp_set_num_threads(THREADS); torch.set_num_threads(THREADS)
         from transformers import AutoModel, AutoTokenizer
         torch.set_grad_enabled(False)
         M = "castorini/mdpr-tied-pft-msmarco-ft-miracl-bn"
         tok = AutoTokenizer.from_pretrained(M); model = AutoModel.from_pretrained(M).eval()
         index = faiss.read_index("indexes/mdpr_flat.faiss")
         docids = open("indexes/mdpr_docids.txt", encoding="utf-8").read().split("\n")
+        if (faiss.omp_get_max_threads(), torch.get_num_threads()) != (THREADS, THREADS):
+            sys.exit(f"STOP: threads are not {THREADS}: FAISS {faiss.omp_get_max_threads()}, torch {torch.get_num_threads()}")
+        print(f"threads: FAISS {THREADS}, torch {THREADS}")
 
     def dense(q):
         enc = tok([q], truncation=True, max_length=64, return_tensors="pt")

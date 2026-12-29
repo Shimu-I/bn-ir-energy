@@ -1,5 +1,4 @@
-"""Step 12: results of the router session. Reads results/perf/router_runs.csv, results/perf/timing/*.csv, results/ml/choices.csv
-and results/per_query.csv. Writes results/router_energy.csv and results/latency_memory.csv.
+"""Step 12: results of the router. Reads results/perf/equal_threads_runs.csv and results/perf/timing_equal_threads/*.csv. Writes results/router_energy.csv and results/latency_memory.csv.
 
 Rule, fixed before the runs: the router saves energy only if its mean net energy per query is below that of mDPR in the
 same session and the two-sided Mann-Whitney test gives p < 0.05. Usage:  python scripts/13_router_summary.py
@@ -9,10 +8,12 @@ import numpy as np, pandas as pd
 from scipy import stats
 
 ap = argparse.ArgumentParser()
-ap.add_argument("--runs", default="results/perf/router_runs.csv"); ap.add_argument("--timing", default="results/perf/timing")
+ap.add_argument("--runs", default="results/perf/equal_threads_runs.csv"); ap.add_argument("--timing", default="results/perf/timing_equal_threads")
+ap.add_argument("--tag", default="equal_threads")
 ap.add_argument("--out", default="results"); ap.add_argument("--reps", type=int, default=10)
 a = ap.parse_args()
-R = pd.read_csv(a.runs); R = R[R.tag == "step12"]
+R = pd.read_csv(a.runs)
+R = R[(R.tag == a.tag) & R.method.isin(["router_nb", "mdpr"]) & (R.idle_power_w <= 2.0)]     # rule fixed before the runs
 assert (R.groupby("method").size() == a.reps).all() and set(R.method) == {"router_nb", "mdpr"}, R.groupby("method").size()
 rows = []
 for m in ("mdpr", "router_nb"):

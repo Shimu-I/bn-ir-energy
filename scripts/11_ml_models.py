@@ -157,7 +157,8 @@ def holm(p):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("--repeats", type=int, default=5)
-    a = ap.parse_args(); os.makedirs(OUT, exist_ok=True); t0 = time.time()
+    ap.add_argument("--out", default=OUT)      # results/ml = estimate with the first energy runs; results/ml_equal_threads = corrected energy
+    a = ap.parse_args(); globals()["OUT"] = a.out; os.makedirs(OUT, exist_ok=True); t0 = time.time()
     pq = pd.read_csv("results/per_query.csv", dtype={"qid": str})
     col = {"ndcg": "ndcg_at_10", "recall": "recall_at_100", "mrr": "mrr_at_10"}
     Q = {k: pq[[f"{v}_{m}" for m in METHODS]].to_numpy() for k, v in col.items()}

@@ -3,7 +3,7 @@
 These measures are supplementary. The main measures stay nDCG@10 and Recall@100, and RRF stays at k = 60.
 The list of measures and of k values was fixed before the results were seen.
 
-Reads   results/run_*.txt, results/perf/runs.csv (tag "final")
+Reads   results/run_*.txt, results/perf/equal_threads_runs.csv
 Writes  results/extra/quality.csv     MAP, Precision@10, Recall@10, Recall@1000, nDCG@100: mean and 95% CI
         results/extra/tests.csv       wins, ties, losses and Wilcoxon per method pair (Holm over 3 pairs per measure)
         results/extra/rrf_k.csv       hybrid quality for other RRF k values, compared with mDPR and with k = 60
@@ -100,7 +100,8 @@ for e in MAIN.values():
         rows.append({**r, "p_holm": h, "significant_5pct": h < 0.05})
 K = pd.DataFrame(rows); K.to_csv(f"{OUT}/rrf_k.csv", index=False, float_format="%.6g")
 
-R = pd.read_csv("results/perf/runs.csv"); R = R[(R.tag == "final") & R.method.isin(METHODS)]
+RUNS, TAG = os.environ.get("RUNS", "results/perf/equal_threads_runs.csv"), os.environ.get("TAG", "equal_threads")
+R = pd.read_csv(RUNS); R = R[(R.tag == TAG) & R.method.isin(METHODS) & (R.idle_power_w <= 2.0)]
 assert (R.groupby("method").size() == 10).all()
 R = R.assign(edp=R.net_j_per_query * R.latency_ms / 1000); rows = []
 for x in METHODS:
